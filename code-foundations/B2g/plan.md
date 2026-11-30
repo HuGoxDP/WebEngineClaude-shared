@@ -1,6 +1,10 @@
 # Plan: B2g — Hierarchy panel: drag to make a child or to place between rows, with an insertion line
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. Overview amendments of B2 apply.
+
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** simple
 **Review cadence:** 2
 **Check-ins:** quiet

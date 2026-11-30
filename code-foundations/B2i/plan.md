@@ -1,6 +1,11 @@
 # Plan: B2i — Scene view honours eye and pick: hidden objects are not drawn, locked ones not picked
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. Serial with C4r9a Phase 1 and C4r16 Phase 8 (`viewport.service.ts`), after C4r9a.
+> 2. Overview amendments of B2 apply.
+
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** medium
 **Review cadence:** 1
 **Check-ins:** quiet

@@ -1,6 +1,13 @@
 # Plan: B2h — Hierarchy panel: keyboard, full context menu, Alt+Shift+N, double-click frames
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. The tree's key handler returns immediately when `PlayModeService.isPlaying()`; it calls `preventDefault` but never `stopPropagation` (scripts would lose the arrow keys in Play). Predecessor: EdInput. DW: in Play, with the tree focused, ArrowUp reaches a script.
+> 2. Serial files also: C5d (`shortcuts.service.ts`, `settings-dialog.component.ts`, i18n) and EdInput Phase 2 (`shortcuts.service.ts`).
+> 3. If the C4r9a check landed with `menu(page, "GameObject", "Create Empty")`, add no new GameObject menu-bar entries (that check is frozen).
+> 4. Overview amendments of B2 apply.
+
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** simple
 **Review cadence:** 2
 **Check-ins:** quiet

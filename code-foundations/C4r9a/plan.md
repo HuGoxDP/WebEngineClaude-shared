@@ -4,6 +4,7 @@
 > 1. In `stop()` the scene-identity step gets its own `try/catch`; it must run even when `_scene.clear()` throws.
 > 2. `stop()` must not lose the pre-Play scene when `loadFromJSON` throws (a script constructor): keep `_snapshot` until the restore succeeded, and on a throw log the error and leave the snapshot available for a second Stop or a reload. The full recovery is C4r10's helper (C4r11 plan Phase 4), which `stop()` calls once it lands.
 > 3. Notes: 'C4r20 Phase 2' means C4r16 Phase 6.
+> 4. The check clicks `.ctx-item` hasText `Create Empty` with `.last()`, never `menu(page, "GameObject", "Create Empty")`: B2h adds similar menu items and this check is frozen once it lands.
 
 **Created:** 2026-11-30
 **Status:** ready

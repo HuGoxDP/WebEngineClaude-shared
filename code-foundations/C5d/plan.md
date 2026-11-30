@@ -1,6 +1,6 @@
 # Plan: C5d — Ctrl+P, tinted UI in Play, Clear on Play
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** simple
 **Review cadence:** 2
 **Check-ins:** quiet

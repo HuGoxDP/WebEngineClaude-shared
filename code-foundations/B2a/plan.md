@@ -1,6 +1,6 @@
 # Plan: B2a — engine E7 hardening: a cycle is refused, a component reorder is loop-safe
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** simple
 **Review cadence:** 2
 **Check-ins:** quiet

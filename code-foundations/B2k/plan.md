@@ -1,6 +1,10 @@
 # Plan: B2k — stage 7 closing: the 30-object proof and the docs
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. README is shared with C4r9a and EdInput; `docs/unity-editor-plan.md` with C4r16 Phase 7.
+
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** simple
 **Review cadence:** 2
 **Check-ins:** quiet

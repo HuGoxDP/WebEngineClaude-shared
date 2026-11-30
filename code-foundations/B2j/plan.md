@@ -1,6 +1,12 @@
 # Plan: B2j — Hierarchy panel: the eye and the pick button
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. DW-1.3 and DW-1.5 rely on the rewritten B2d; DW-1.5 also after a save and reopen.
+> 2. `failNextWrite` fails once: arm it immediately before the toggle.
+> 3. Overview amendments of B2 apply.
+
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** simple
 **Review cadence:** 2
 **Check-ins:** quiet

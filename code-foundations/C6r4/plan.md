@@ -1,6 +1,12 @@
 # Plan: C6r4 — post-processing for a camera that renders into a target
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. Phase 1 can land alone and before C6r2. If it does, the same merge adds its CHANGELOG *Changed* bullet (integrator), and DW-4.1 then skips it.
+> 2. Phase 2: dropping an entry deletes it from the map first; each `effect._dispose(pass)` runs in its own try/catch (`console.error`), then `composer.dispose()` always runs. Dirty DW: a throwing `_dispose` in `sweep` and in `dispose` does not propagate and the buffers are freed.
+> 3. Fact 8 (`PostProcessing._reset` has no caller) ends when C5b Phase 3 lands; the order stays right: `_reset` first, then `backend.dispose`.
+
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** medium
 **Review cadence:** 2
 **Check-ins:** quiet

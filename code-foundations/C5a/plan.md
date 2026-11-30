@@ -1,6 +1,16 @@
 # Plan: C5a — spike: can Play run the engine inside the editor page?
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. Q3: the ZIP's `scripts/Scenario.js` is plain JS (not a proxy) with `import Probe from "./C5aProbe.js"`; after `deserializeScene` it sets `globalThis.__c5aFound = GameObject.find("Cube")?.getComponent(Probe) != null`. Pass requires `true`.
+> 2. Q4: `stopOnce` also does `SceneManager.activeScene.name = snapshot.name` after restoring, else Q4 always fails.
+> 3. Q5: box 640×480, expected aspect 4/3, window resized to 1000×900; recipe `setSize(640, 480)`, `_setPixelSize(640, 480)`, `camera._updateAspectFromViewport()`.
+> 4. Q8 has a `needs-engine` outcome: 'passes only with `app._internalThreeRenderer.forceContextLoss()` before `dispose()`'. Core rule: Q1, Q3, Q4 `pass`; Q5, Q6, Q7, Q8, Q10 not `fail`.
+> 5. Phase 2: with `--only`, exit 0 when every listed question was answered, last line `verdict: incomplete`; exit 1 when one was not.
+> 6. Phase 4 command: `grep -q "Результат спайка C5a" docs/unity-editor-plan.md`. The Phase 3 output comes from a new locked run.
+> 7. Q2: project the world origin and sample there.
+
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** medium
 **Review cadence:** 2
 **Check-ins:** quiet

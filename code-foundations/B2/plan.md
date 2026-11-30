@@ -1,4 +1,11 @@
 # Plan: B2 — editor stage 7, Hierarchy: overview of rows B2a…B2k (B2 itself is never claimed; it closes with B2k)
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. Order, replaces 'C4r9a either order': C4r9a, then B2d. `commands.service.ts`: C4r9a, C4r11 Phases 2 and 4, C4r17 Phase 4, B2d, B2e. `shortcuts.service.ts`: EdInput, then C5d and B2h one after the other. `scene.service.ts` is not touched by C4r10.
+> 2. Checks of B2d–B2g click `.scene-root` before every Alt+Shift+N (after B2h the shortcut makes a child of the selection, and those checks are frozen by then).
+> 3. Every `npx ng build --base-href /editor/` is prefixed with `MSYS_NO_PATHCONV=1` (Git Bash rewrites the path otherwise).
+> 4. Every new check clicks `.ctx-item` hasText `Create Empty` with `.last()`, never `menu(page, "GameObject", "Create Empty")` (B2h adds similar items).
+
 **Created:** 2026-11-30
 **Status:** draft (not reviewed; workers do not build it)
 **Complexity:** complex

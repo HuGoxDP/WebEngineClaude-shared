@@ -1,6 +1,12 @@
 # Plan: C6r1 — screen cameras stacked by depth
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. D7 also: reuse keeps the base's LOD casters; say so in the `_renderOverlay` comment and in the CHANGELOG bullet.
+> 2. Serial file `Application.ts`: C6r3, C5b, then C6r1.
+> 3. Before landing the lead greps WebEngineTS-Benchmarks for `CameraClearFlags.Depth` and `.Nothing`; a hit means its numbers change and goes into the CHANGELOG bullet.
+
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** medium
 **Review cadence:** 2
 **Check-ins:** quiet

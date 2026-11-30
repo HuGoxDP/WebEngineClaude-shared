@@ -1,4 +1,10 @@
 # Plan: INP1 — `Input.getAxis` works
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. D2: `Input._dispose` returns early when `_init` was never run (`Input.ts:252`). Put the zeroing of both axes BEFORE that line, and call `_clearHeldState()` there too, so a key held at dispose does not drive the axes of the next Application.
+> 2. Test recipe: `performance.now` is read several times per frame, so do not stub it. Set `app._lastFrameTime = performance.now() - 20` before each `_loop()`, with the DOM stubs and `FakeBackend` of `tests/LoopFrameIntegrity.test.ts:46-110` (copied). `afterEach` resets `Time.timeScale`.
+> 3. Depends on: C6r3 landed (`Application.ts`).
+
 **Created:** 2026-11-30
 **Status:** ready
 **Complexity:** simple

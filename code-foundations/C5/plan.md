@@ -1,4 +1,8 @@
 # Plan: C5 — Stage 13, Play and Game view (overview; never claimed on its own)
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. Verdict I: Q1–Q4 pass; Q5–Q8 and Q10 not `fail` (see C5a amendment 4). The assumption 'P, or one Application per page' is void: the verdict decides.
+
 **Created:** 2026-11-30
 **Status:** draft (not reviewed; workers do not build it)
 **Complexity:** complex

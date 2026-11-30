@@ -11,6 +11,7 @@
 > 8. Every check command passes the URL: `npm run e2e:checks -- http://localhost:4200/` (without it the harness targets another host).
 > 9. DW-1.2: put an own `getFile` hold into the check; `holdStampRead` needs a file name and stalls only a read after a write.
 > 10. Phase 2: `createProject`'s browser branch calls `_resetScene()` before `_settle` too.
+> 12. Research fact 5 and D4 are false: `_confirmDiscard` asks only for the scene. Phase 2 makes it ask for a dirty script buffer too (C4r17a amendment 1 has the exact rule and the DW).
 > 11. Builders do not write `.claude-shared` (the ENGINE-GAPS rows G8 and G9 exist already).
 
 **Created:** 2026-11-30

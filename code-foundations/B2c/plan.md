@@ -1,6 +1,6 @@
 # Plan: B2c — Hierarchy: the pure drop and selection maths
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** simple
 **Review cadence:** 3
 **Check-ins:** quiet

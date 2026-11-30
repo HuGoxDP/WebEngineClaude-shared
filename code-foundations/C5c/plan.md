@@ -1,6 +1,12 @@
 # Plan: C5c — Game view geometry and the play package (pure modules)
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. Refuse more than 65534 entries (65535 is the ZIP64 sentinel).
+> 2. `RESERVED` = all ES reserved and strict-mode words plus `await, yield, let, static, enum, null, true, false, eval, arguments, globalThis`; DW-2.2 also has `eval` and `globalThis`.
+> 3. Use `floor(w × k + 1e-6)`, likewise for h.
+
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** simple
 **Review cadence:** 2
 **Check-ins:** quiet

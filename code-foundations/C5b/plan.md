@@ -1,6 +1,12 @@
 # Plan: C5b — one loop per Application, `step()`, post-processing reset
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. `_inFrame` moves to Phase 1, and: `run()` inside a frame never calls `_loop()`; it sets the fields and, when `_pendingFrame` is null, schedules one frame. DW: `stop(); run()` inside `update` gives one `update` per pump and queue length 1.
+> 2. Phase 3 File scope also has `src/engine/core/postprocessing/PostProcessing.ts`: each `_dispose` in `clear()` gets its own try/catch. DW-3.2 also: `enabled` is false and the list is empty.
+> 3. Serial file `Application.ts`: C6r3, C5b, C6r1.
+
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** simple
 **Review cadence:** 2
 **Check-ins:** quiet

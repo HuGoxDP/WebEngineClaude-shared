@@ -1,6 +1,11 @@
 # Plan: B2e — Hierarchy commands: move, empty child and parent, paste as child, correct duplicate and paste
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. `createEmptyChild`, `createEmptyParent` and `pasteAsChild` call `scene.notify()` after the last reparent, else the row shows twice.
+> 2. Overview amendments of B2 apply (order, `.scene-root` click, MSYS_NO_PATHCONV).
+
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** simple
 **Review cadence:** 2
 **Check-ins:** quiet

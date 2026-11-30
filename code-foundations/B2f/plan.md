@@ -1,6 +1,11 @@
 # Plan: B2f — Hierarchy panel: expand/collapse, `t:` search, grey inactive rows, icon by main component
+
+> **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
+> 1. DW-2.4 relies on the rewritten B2d (flags survive undo).
+> 2. Overview amendments of B2 apply.
+
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** ready
 **Complexity:** simple
 **Review cadence:** 2
 **Check-ins:** quiet
