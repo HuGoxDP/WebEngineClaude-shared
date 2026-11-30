@@ -240,3 +240,12 @@ _Filled by /code-foundations:build — one row per decision an agent made or que
 ---
 ## Execution Log
 _To be filled during /code-foundations:build_
+
+> **Claude pass 2026-11-30 — blocker B-20261126T1703Z-HO1i resolved `invalid` (the host is fine).** `denyAclChange` in the new test
+> builds `(OI)(IO)(WDAC),DE`, which icacls rejects (exit 87, "Invalid parameter"), and `runIcacls`'s status is ignored, so no deny was
+> ever set. The ACE is `(OI)(IO)(WDAC,DE)`. With that one literal fixed, all 6 tests of `install-windows-acl.test.mjs` pass on this
+> machine on `7cdcd10` (DW-1.4 included: icacls exit 5, one stranded 0-byte temp). To finish the task: (1) fix the literal and assert
+> status 0 of every `icacls` call in the test helpers; (2) the gaps against this plan: DW-1.1 exactly 3 rules, none inherited, and
+> `dockerCalls`; DW-1.2 in a widened folder with SDDL equality; DW-1.3 also stderr and an unanchored 64-hex search; DW-1.5 with an
+> existing `.env` and with both values `''`; `canRun()` early return instead of `{ skip }`. The file is new on the branch, so editing it is allowed.
+> (3) sync with `origin/ms/2`, run the targeted tests, push, queue PREMERGE (risk: security).

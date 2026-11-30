@@ -35,7 +35,7 @@ edits only `runCli`/isMain).
 **Model:** sonnet
 **Gate:** Standard
 **Depends on:** none
-**File scope:** virtual-lab: backup/verify-backup.mjs (function `streamGzip` only), scripts/test/verify-backup-zero-padding.test.mjs (new)
+**File scope:** virtual-lab: backup/verify-backup.mjs, scripts/test/verify-backup-zero-padding.test.mjs
 **AC:** AC-27, U-9
 **Risk:** risk (format) — a wrong stop condition makes a corrupt backup verify (restore.mjs then
 accepts it); a missed error race hangs the CLI. Pre-merge review required.
@@ -138,3 +138,7 @@ _Filled by /code-foundations:build — one row per decision an agent made or que
 ---
 ## Execution Log
 _To be filled during /code-foundations:build_
+
+
+> Claude pass 2026-11-30: HO1h landed first (`26b9022`, against the planned order). Checked: it changed only `rootProblem`, `namedError`,
+> `isMainModule`, `runCli` and the imports; `streamGzip` is untouched, the plan stands. Keep `realpathSync` in the import line.

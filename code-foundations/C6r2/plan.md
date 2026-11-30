@@ -34,7 +34,7 @@ in its mask (AC-4), lights always reach the render, and the default mask changes
 **Model:** sonnet
 **Gate:** Standard
 **Depends on:** none
-**File scope:** WebEngineTS: src/engine/core/rendering/LayerCulling.ts (new), src/engine/core/rendering/Renderer.ts, src/engine/core/particles/ParticleSystem.ts, tests/LayerCulling.test.ts (new)
+**File scope:** WebEngineTS: src/engine/core/rendering/LayerCulling.ts, src/engine/core/rendering/Renderer.ts, src/engine/core/particles/ParticleSystem.ts, tests/LayerCulling.test.ts
 
 **Goal:** an engine-internal module that knows every render object's owner and can hide, then restore,
 those outside a mask.
@@ -85,7 +85,7 @@ export abstract class LayerCulling {
 **Model:** sonnet
 **Gate:** Standard
 **Depends on:** Phase 1
-**File scope:** WebEngineTS: src/engine/core/rendering/WebGLRenderBackend.ts, tests/CameraCullingMask.test.ts (new)
+**File scope:** WebEngineTS: src/engine/core/rendering/WebGLRenderBackend.ts, tests/CameraCullingMask.test.ts
 
 **Goal:** `WebGLRenderBackend.renderScene` wraps both the surface and the target path in
 `const mark = LayerCulling._hideOutside(camera.cullingMask); try { … } finally { LayerCulling._restore(mark); }`.
@@ -122,7 +122,7 @@ rule: object and every ancestor `visible` and `object.layers.test(cam.layers)`. 
 **Model:** haiku
 **Gate:** Minimal
 **Depends on:** Phase 2
-**File scope:** WebEngineTS: CHANGELOG.md, src/engine/core/components/Camera.ts (JSDoc of `cullingMask` only), .github/docs/Camera.md
+**File scope:** WebEngineTS: CHANGELOG.md, src/engine/core/components/Camera.ts, .github/docs/Camera.md
 
 **Goal:** doc update — say the mask is honoured and what it does.
 
