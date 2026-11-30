@@ -1,5 +1,13 @@
 # Plan: C4r17c — the editor on its own origin, with the way to take projects along (MS-3)
 
+> **Second review (2026-11-30). Binding.**
+> 1. `foreign()` takes the store, looks the row up by `store.id` and reads IndexedDB directly: `openRecent` and `createInBrowser` call `_adopt` before `projectId.set`, so a lookup by `projectId` would ask about every existing project. DW: a pre-feature row reopens without a dialog.
+> 2. Phase 2 File scope also has `app/src/app/services/script-trust.service.ts`.
+> 3. Only the exact lower-case `.d.ts` suffix is a declaration (`x.D.ts` runs today).
+> 4. The first confirm writes the trust record, so the author is not asked twice.
+> 5. In `importArchive` the memory flag is `imported`. DW: IndexedDB off, import → foreign.
+
+
 > **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
 > 1. Import asks for every path whose lower-case form ends in `.ts` or `.js` and is not `.d.ts`, in any folder (`Scripts/Evil.ts` on a case-insensitive backing would run unasked). DW: `Scripts/Evil.ts` asks.
 > 2. SECURITY: an imported project is not own storage. `importArchive` stores `imported: true` on the recents row before `_settle`; `ProjectService.foreign()` is true for such rows and for a missing or unreadable row (for `createInBrowser` without IndexedDB a flag in memory says it is ours). C4r17's `admit` and C4r17a's mark use `!own || foreign`. Phase 2 File scope also has `app/src/app/services/script-runtime.service.ts`. DW: import, confirm, Close → the page reloads; a patched `FileSystemDirectoryHandle.prototype.resolve` does not survive into the next project.
@@ -11,7 +19,7 @@
 > 8. Fact 3: the API answers CORS `*`; only `connect-src 'self'` keeps the editor host away from it.
 
 **Created:** 2026-11-30
-**Status:** draft (amended; second security review pending)
+**Status:** draft (two reviews found blocking holes; to be rewritten as a whole before a third)
 **Complexity:** medium
 **Review cadence:** 1
 **Check-ins:** quiet

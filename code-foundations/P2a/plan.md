@@ -1,12 +1,23 @@
 # Plan: P2a — Service Worker core and nginx (virtual-lab)
 
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** blocked on P2s
 **Complexity:** medium
 **Review cadence:** 2
 **Check-ins:** quiet
 **Size:** M, ~250 changed lines
 **Base:** virtual-lab `ms/2` `9ded4f5`
+
+## Requirements for the rewrite after the spike (fresh review 2026-11-30)
+The text below this section is the old draft. It is **not** buildable; after P2s it is rewritten to meet every line here.
+1. The player pages are `no-cache` (`player.nginx.conf`), so research fact 5 and D4 (warm the HTTP cache) are refuted as written; the design follows the case P2s found to work.
+2. The worker is an allow-list: network-first only for `/`, `/index.html`, the app shell files, `/api/catalog` and `/api/catalog/<id>` without a `version` query; everything else (`/api/**`, `/admin/**`, `/lti/**`, `/editor/**`, `/player/**`, `/a/**`) is `pass`. Responses with `no-store` or `private`, requests with `Authorization`, non-GET and Range requests are never stored.
+3. `classify(url, {method, hasAuth, hasRange, origin})`; any other `/scenarios/` path, and any query on it, is `pass` (the draft contradicted its own DW-1.2).
+4. The worker never writes archives. Lessons live in a separate cache whose name is not versioned, written only by `prepareLesson`, never deleted by `activate`; a failed `cache.put` never breaks the answer.
+5. The whole app shell (index, hashed bundles, lazy viewer chunk, fonts) is available offline and navigations fall back to the cached `/index.html`; the first page load is not controlled by the worker.
+6. Kill switch: the operator can replace `/sw.js` on the server with one that unregisters itself and clears its caches, without a working page; tested.
+7. No `test*` script is added or changed; the policy test is `backend/test/unit/sw-policy.test.js` (it runs in `test:unit`).
+8. `= /sw.js` stays `no-cache` with the CSP include and never `immutable`.
 
 ## Context
 First of P2a, P2b. Research `code-foundations/P2a/research.md`. Caching and headers are the risk: a bad `sw.js` header or a cache-first rule on mutable files strands students on stale pages.

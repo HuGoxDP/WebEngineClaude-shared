@@ -1,12 +1,22 @@
 # Plan: P2b — "Підготувати урок", storage.persist(), install manifest
 
 **Created:** 2026-11-30
-**Status:** draft (not reviewed; workers do not build it)
+**Status:** blocked on P2s
 **Complexity:** medium
 **Review cadence:** 2
 **Check-ins:** quiet
 **Size:** M, ~280 changed lines
 **Base:** virtual-lab `ms/2` `9ded4f5`
+
+## Requirements for the rewrite after the spike (fresh review 2026-11-30)
+The text below this section is the old draft. It is **not** buildable; after P2s it is rewritten to meet every line here.
+1. Which files are stored, where and by whom follows the case P2s found to work; no file is "warmed" in a way the spike did not prove.
+2. `prepareLesson` also stores the app shell, `/api/catalog/<id>` and the cover of every chosen scenario; without them the page does not start offline.
+3. Engine and player URLs come from `playerEngineFor(item)` (P4c).
+4. Playback offline is proved by a real-browser check before the UI lands, not recorded after it.
+5. `offline.component.spec.ts` is in the file scope of the UI phase.
+6. `frontend/public` does not exist: static files go under `frontend/src/assets`; `manifest.webmanifest` gets an explicit content type in nginx.
+7. The player frame keeps its opaque origin; nothing weakens the sandbox without an owner decision.
 
 ## Context
 Second of P2. Needs P2a and P4c (the item's `engine` pair). Research `code-foundations/P2a/research.md` facts 5, 7, D4, D5, D6.

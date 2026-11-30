@@ -1,6 +1,13 @@
 # Plan: B2d — Hierarchy view state: collapsed, hidden, locked; kept through undo, Play, save and reopen
+
+> **Second review (2026-11-30). Binding.**
+> 1. `capture` deletes a memory entry only for keys whose node was flagged in the sets earlier (a reused name must not erase a remembered flag). DW for it.
+> 2. New `app/e2e/lib/hierarchy-wiring.test.mjs` in Phase 3 scope and command: a source test for DW-3.1 and DW-3.2.
+> 3. Known limit: a flag toggled after a failed load is lost.
+> 4. Before Phase 3 check that C4r9a landed and blocks Save in Play.
+
 **Created:** 2026-11-30
-**Status:** draft (rewritten 2026-11-30, awaiting review)
+**Status:** ready
 **Complexity:** medium
 **Review cadence:** 1
 **Check-ins:** quiet

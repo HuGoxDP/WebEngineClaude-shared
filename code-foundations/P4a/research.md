@@ -1,29 +1,38 @@
 # Research: P4 — per-scenario engine pinning
 
-**One line:** serve several engine versions side by side and let each scenario run on the engine it was built for, with no migration and no version literal in new code.
-**Date:** 2026-11-30 (Claude pass). **Status:** confirmed. **Base read:** virtual-lab `ms/2` `9ded4f5`.
+**One line:** serve several engine versions side by side and run each scenario on the engine it was built for, with no migration and no version literal in new code.
+**Date:** 2026-11-30 (Claude pass, rewritten after the fresh review). **Status:** confirmed. **Base read:** virtual-lab `ms/2` `9ded4f5`.
 
 ## Facts
-1. One engine only: the image installs one tarball (`frontend/package.json:39`), `angular.json:32` publishes it under `/engine/0.2.0`, `player-config.ts:17` names it in `ENGINE_URL`. The player is one fixed `PLAYER_URL=/player/player.html` (`player-config.ts:12`).
-2. The player loads the engine at run time: `PlayerHost` sends `engineUrl` in the `load` message (`WebEngineTS/src/player/protocol.ts:106`), `PlayerRuntime.ts:192` does `import(engineUrl)`. So a frame can run any engine bundle the server serves; `playerUrl` and `engineUrl` are both per-host options (`playerHostOptions`).
-3. The backend already stores `scenarios.manifest_engine_version` (migration 004) and `scenario_versions.engine_version` (010), shown in admin (`scenario-rows.js:34`, `versions.js` VERSION_SELECT). Upload fills them from `manifest.engineVersion` (`routes/archives.js:258`). Local builds write stamps like `0.1.0-local.<ms>`; ScenarioCreator writes the installed engine's version (`build-package.mjs:373`).
-4. nginx: `location ^~ /engine/` serves the image's `html/engine/<v>/` immutable with `ACAO: *` and the CSP include. `location ^~ /player/ { return 404 }` blocks everything under `/player/` except the two exact player locations from the engine snippet (`player.nginx.conf`: CSP with `sandbox allow-scripts allow-pointer-lock`, never `allow-same-origin`). A `^~` prefix stops regex matching, so a per-version player needs a nested location inside it.
-5. Volumes are declared in `docker-compose.yml` and renamed in `docker-compose.scratch.yml`, `.selfcheck.yml`, `.restore.yml`. A new volume must be added to all four or the overlays break.
-6. GC pattern to copy: `routes/storage-admin.js` `referencedArchives()` + `classifyObjects(minAge)`; dry-run and audit already exist.
-7. The literal problem (`A10b/research.md` fact 6): `player-config.spec.ts:29` demands `ENGINE_URL` carry the installed version while `viewer-lifecycle.spec.ts:136` demands the literal; both are guarded, so `ENGINE_URL` cannot be bumped without owner decision #31.
-8. The tarball ships `dist/WebEngineTS.standalone.js` and `dist/player/{player.html,player.js,player.nginx.conf}` (`package.json` `files: dist`; `Dockerfile.frontend` copies the conf from there).
-9. Draft previews: `versionPreview` in `routes/catalog-public.js:166-190` builds an item for one version row (`scenarioUrl`, `archiveBytes`); the engine of that version must be added there too.
+1. One engine only: `frontend/package.json` installs one tarball, `frontend/angular.json` publishes it under one `/engine/<version>`, `player-config.ts:17` names it in `ENGINE_URL`; the player is the fixed `PLAYER_URL` (`player-config.ts:11`).
+2. `PlayerHost` copies `playerUrl` and `engineUrl` into `readonly` fields in its **constructor** (`WebEngineTS/src/player/host/PlayerHost.ts`); `load()` cannot change them. A different engine needs a new host.
+3. `viewer.component.ts:199` builds the host in `ngAfterViewInit`, **before** the catalog item is fetched, with literal options; it does not use `playerHostOptions`. The test seam is `createPlayerHost` (`:251`). Guarded `viewer-lifecycle.spec.ts` needs: default options after `running` (`:133`), no host without WebGL2 (`:155`), exactly one `dispose` when the view is destroyed during the download (`:212`), during the load (`:220`) and after running.
+4. The backend stores `scenarios.manifest_engine_version` and `scenario_versions.engine_version`; upload fills them from `manifest.engineVersion`, a free string of up to 100 characters (`archive-validation.js:32`). Local builds write `0.1.0-local.<ms>`.
+5. nginx: `location ^~ /engine/` serves the image; its `immutable` carries `always`, so it also covers 404 answers. `location ^~ /player/ { return 404; }` refuses all but the two exact locations of the engine's `player.nginx.conf`. A regex location nested in a `^~` location is matched, and the parent's `return` is not inherited by it.
+6. The player's sandbox has two halves: the CSP header `sandbox allow-scripts allow-pointer-lock` and the origin check in `PlayerRuntime.ts:83`. A `player.html` served under the platform CSP has only the second.
+7. `backend/Dockerfile:22-24` creates and chowns `/srv/archives`, `/srv/previews`, `/srv/lti`; the process runs as `node`. A volume whose mountpoint is not created there is root-owned, and a write fails with `EACCES`.
+8. Volumes: base compose (backend, frontend, backup), renamed in `scratch` and `selfcheck`; `restore` only remounts the **backup** service's volumes read-write. `backup/backup.mjs:38` hard-codes the backed-up list; `restore.mjs` follows the backup's own manifest, so a backup without a new volume still restores. `lti-demo/docker-compose.yml` has its own volumes (no previews either).
+9. System `tar`: `-tzf` prints names, not types; GNU tar (Git Bash) reads `C:\x.tgz` as a remote host ("Cannot connect to C", reproduced); BusyBox tar runs in the image. The engine's `dist` is about 17 MB in 13 files and contains `WebEngineTS.standalone.js`, `player/player.html`, `player/player.js`.
+10. `fs.mkdtemp` makes a `0700` directory that nginx workers cannot read; `fs.mkdir` gives `0755`.
+11. Renaming a directory over a non-empty directory fails (`ENOTEMPTY`; on Windows `EPERM`, reproduced). `rename` updates `ctime` and keeps `mtime` (reproduced).
+12. `storage-admin.js`: `GC_MIN_AGE_MS = Number(...)`; a garbage value is `NaN`, every `mtime > NaN` is false, so nothing is protected. `describe` samples `sha256`, which engines do not have. Dry run is the default (`dryRun !== false`); the sweep is audited as `storage.gc`.
+13. Guarded pair: `player-config.spec.ts:29` wants the installed version in `ENGINE_URL`, `viewer-lifecycle.spec.ts:136` wants the literal.
 
 ## Decisions
-- **D1 No migration.** The resolved engine is computed at read time from the `engine_version` columns plus the engines on disk. Rejected: a stored `engine_pin` column (stale after a re-upload; migrations are a risk area).
-- **D2 Extra engines live in a new volume `virtual_lab_engines` (`/srv/engines/<version>/`), filled by `npm run import:engine`.** The image's own engine stays in the image. Rejected: tarballs as npm aliases (an image rebuild per old version) and a runtime download (network, no checksum).
-- **D3 Resolution rule:** an installed extra engine with the same MAJOR.MINOR as the built-for version (suffix after `-` ignored), highest patch wins; none means `null`, and the viewer uses the image default. The backend never needs to know the default. Local stamps resolve by their `0.1.0` base.
-- **D4 Per-version player** at `/player/<version>/player.html|js`, from the same tarball, because player and engine are one build. Rejected: one shared player for all engines (protocol drift hides until a scenario breaks).
-- **D5 The catalog item gets `engine: { version, engineUrl, playerUrl } | null`.** The viewer uses it when present and falls back to `ENGINE_URL`/`PLAYER_URL`. Guarded specs keep passing because their fixtures carry no `engine`.
-- **D6 Import takes one `.tgz`, extracts exactly four named members, validates the version from the tarball's own `package.json`, never trusts member paths.** Rejected: general `tar -x`.
-- **D7 Removing the literal for good** (delete `ENGINE_URL`, serve the default from the server) edits guarded specs: sub-row P4e, "blocked: test guard", same owner decision as A10b #31. Until then every new test reads the version dynamically and no new code names a version.
-- **D8 No manual pin override** (see D1); admin shows the resolved engine and a warning when none matches.
+- **D1 No migration.** The engine is resolved per request from the `engine_version` columns and the engines on disk. Rejected: a stored pin (stale after a re-upload).
+- **D2 Extra engines live in volume `virtual_lab_engines` at `/srv/engines/<version>/`**; the image keeps its own engine. Rejected: one npm alias per version, a runtime download.
+- **D3 Resolution:** same MAJOR.MINOR and PATCH at least the built-for PATCH; highest PATCH wins; on equal PATCH no suffix beats a suffix, then the greater suffix string. None gives `null` and the viewer uses the image default. Rejected: any patch of the minor (downgrades a scenario built for 0.2.4 to an imported 0.2.3).
+- **D4 Player from the same tarball** at `/player/<version>/`. Rejected: one shared player.
+- **D5 The catalog item gets `engine: {version, engineUrl, playerUrl} | null`.**
+- **D6 The tarball is parsed in Node, in memory**, never extracted: `zlib.gunzipSync` with `maxOutputLength`, a small ustar reader that accepts regular files and directories only. Nothing but four named members is kept. Rejected: system `tar` (names without types, so a symlink to `/srv/lti/tool-key.pem` would be published; GNU/BusyBox/bsdtar differences; tests that silently return early).
+- **D7 One directory rename publishes an engine** (`.import-<uuid>` on the same volume). Rejected: per-file renames (a crash leaves a half engine that looks installed).
+- **D8 nginx serves exactly three names from the volume**: the bundle under `/engine/<v>/`, `player.html` and `player.js` under `/player/<v>/`. Everything else is 404. Rejected: a whole-directory fallback (serves `player.html` without its sandbox header).
+- **D9 Engines are backed up** like the other stores. Rejected: "re-import after a restore" (pinned scenarios would silently run on the default engine).
+- **D10 The viewer builds the host after the item is known** and replaces it only when the pair of URLs changes.
+- **D11 Engine GC moves, re-checks, then removes** (rename into `.trash-<uuid>`, load the references again, restore what became referenced, then `rm`). It refuses to run on partial knowledge: no built-for version at all, an unreadable store, an invalid minimum age. Anything unreferenced is protected while the **newest** engine is younger than the minimum age (players may still hold the URL of the one it replaced). Rejected: `rm -r` in place.
+- **D12 No manual pin override**; admin shows the resolved engine and a warning.
+- **D13 Removing the `ENGINE_URL` literal** is P4e, blocked by the test guard.
 
 ## Still open
-- The Basis transcoder stays global (`/assets/basis/`), not per engine.
-- A scenario built for a newer minor than the image engine and with none installed runs on the default; the admin warning says so, nothing blocks it.
+- The Basis transcoder stays global. A scenario whose minor is not installed runs on the default and only the admin sees the warning. The admin test run stays on the default engine.
+- `lti-demo` gets no engines volume: `/srv/engines` there is the image's empty directory, every item has `engine: null`.
