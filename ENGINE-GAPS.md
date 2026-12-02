@@ -19,6 +19,7 @@ were re-checked. The engine moves faster than any list describing it.
 | G8 | `TypeRegistry` has no `unregister`, so the editor cannot drop the previous project's classes on a project switch | WebEngineTSEditor | WebEngineTS `db8aa0f` | `code-foundations/C4r11/research.md` |
 | G9 | `SceneSerializer` has no per-component isolation: a script constructor that throws aborts the rest of the scene | WebEngineTSEditor | WebEngineTS `db8aa0f` | `code-foundations/C4r11/research.md` (C4r10) |
 | G10 | `Input.getAxis` always returns 0: `Input._updateAxes` has no caller | WebEngineTSEditor | WebEngineTS `db8aa0f` | `code-foundations/INP1/research.md` (plan ready) |
+| G11 | `getComponent*` refuse an abstract base type at compile time (`new (...)=>T`), so `getComponentsInChildren(Renderer)` fails `tsc --strict` though the runtime lookup works | WebEngineTSEditor (MS-2 close review) | WebEngineTS ms/2 `9941e4b` | ROADMAP E-G11, C4r15b |
 
 **G2 has a diagnosis (2026-09-05), and it is not an engine leak.** Streamed scenarios eagerly
 decode every non-`Lazy` manifest asset — `Scenario._preloadCriticalAssets` then
