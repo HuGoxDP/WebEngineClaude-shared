@@ -235,7 +235,9 @@ Not covered yet (round 2+ finders hit the limit): every part except E3-input got
 - **P2-vl-frontend-r1-2** · low · `frontend/src/app/services/telemetry.service.ts:36` — Telemetry: a session start still in flight when endSession runs is never closed
   TelemetryService.endSession() returns early while the startSession POST is still in flight, and the POST then assigns sessionId, so that session is never ended. Overlapping startSession calls also overwrite the earlier id without an /end call. Repro: `repros/virtual-lab/r1-2.spec.ts`.
 
-## Uncertain (17)
+## Uncertain (17) — all confirmed by a second check (2026-12-03, code reading)
+
+Correction to SC2-scenarios-r1-8: Br₂ (~193 kJ/mol) is stronger than F₂ (~159 kJ/mol), but I₂ (~151 kJ/mol) is weaker. So "weakest" is still wrong. SC2-r1-2 (ethane) repro: `sp3From1` flips `anyPerp` for the opposite axis and cancels the 60° phase. P1-r1-1 only affects views that read `category_label` directly.
 
 ### ScenarioCreator
 

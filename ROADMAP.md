@@ -302,7 +302,7 @@ plan §6, §6a, §10).
 | Row | Part | Confirmed | Worst |
 |---|---|---|---|
 | ⬜ BH1-E1 | E core: loop, timeScale, coroutines, DontDestroyOnLoad | 8 | timeScale does not pause physics or fixedUpdate |
-| ⬜ BH1-E2 | E Transform/math | 8 | **critical**: `Transform.translate` flips Z; `setPositionAndRotation` under a parent is wrong |
+| 🟡 BH1-E2 | E Transform/math | 8 (translate + setPositionAndRotation fixed, `bh1-transform`) | **critical**: `Transform.translate` flips Z; `setPositionAndRotation` under a parent is wrong |
 | ⬜ BH1-E3 | E Input / Gamepad / Touch | 9 | input state survives dispose; a mouse button stays held after mouseup off the canvas |
 | ⬜ BH1-E4 | E UI | 6 | layout pivot counted twice; ScrollRect wheel goes the wrong way; sibling order is ignored |
 | ⬜ BH1-E5 | E graphics | 8 | `material.clone()` loses the subclass; opaque material gets alphaTest 0.5; multi-material meshes draw nothing |
@@ -312,7 +312,7 @@ plan §6, §6a, §10).
 | ⬜ BH1-Ed | Ed scene view + services | 13 | rotate handle turns backwards; Play survives a project switch |
 | ⬜ BH1-P | P frontend | 3 | publish approve omits `versionId` |
 | ⬜ BH1-SC | SC tooling | 1 | a priority glob over-matches |
-| 🧠 BH1-U | P backend (7), SC scenarios (9), Ed save in Play (1) | 0 / 17 | need verification first |
+| ⬜ BH1-U | P backend (7), SC scenarios (9), Ed save in Play (1) | 17 (re-verified) | Ctrl+S during Play writes the simulated world to disk; a revoked key keeps bulk-deleting; GasTheory piston does no work |
 
 ---
 
