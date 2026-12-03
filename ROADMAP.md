@@ -297,7 +297,7 @@ plan §6, §6a, §10).
 
 ## BH1 — bug-hunt fixes = milestone MS-3 *(found 2026-12-03)*
 
-90 confirmed bugs with repros: `code-foundations/BH1/findings.md`. Spec: `.workers/milestones/MS-3/spec.md`.
+90 confirmed bugs with repros: `code-foundations/BH1/findings.md`. Spec: `.workers/milestones/MS-3/spec.md` — **MS-3 active since 2026-12-03T16:53Z**.
 BH1-E2 (translate, setPositionAndRotation) ✅ landed 2026-12-03, WebEngineTS PR #3 `7227c05`.
 
 | Row | Repo | What | Findings |
