@@ -317,17 +317,17 @@ WebEngineTS PR #3 `7227c05`. Plans: `code-foundations/<ID>/plan.md`; a 🧠 row 
 | BH1-E8 | .cjs build, missing exports, default object, TTFF at first frame, shoot.mjs path | E | S | — | BH1 E8-* | 🧠 |
 | BH1-DE1 | DEBT -53/-80/-62: static reset on dispose, unload during imports | E | S | — | BH1 DEBT | 🧠 |
 | BH1-DE2 | DEBT -63/-81: readPixels negative source, LOD when main target destroyed | E | S | — | BH1 DEBT | 🧠 |
-| BH1-Ed1 | rotate handle quaternion mirror, return-to-start drag, pan direction | Ed | M | — | BH1 Ed1-r1-0,1,2 | 🧠 |
-| BH1-Ed2 | picking inactive, group outline, hierarchy multi right-click, inspector euler hint | Ed | M | — | BH1 Ed1-r1-3…6 | 🧠 |
-| BH1-Ed3 | Play seals Save/Undo/Delete/Duplicate; project switch stops Play | Ed | M | — | BH1 Ed2-r1-0,1 | 🧠 |
-| BH1-Ed4 | duplicate child pose, snap prefs, orphaned OPFS projects, root name | Ed | M | — | BH1 Ed2-r1-2,3,5,6 | 🧠 |
-| BH1-DEd | DEBT -74/-75/-77: Code tab across project switch, library add, stamp | Ed | S | — | BH1 DEBT | 🧠 |
-| BH1-P1 | bulk live-key, placeholder ADMIN_TOKEN, id slug, category_label | P | M | — | BH1 P1-r1-0,1,4,5 | 🧠 |
+| BH1-Ed1 | rotate handle quaternion mirror, return-to-start drag, pan direction | Ed | M | — | BH1 Ed1-r1-0,1,2 | 📐 plan `code-foundations/BH1-Ed1/plan.md` (Claude 2026-12-03) |
+| BH1-Ed2 | picking inactive, group outline, hierarchy multi right-click, inspector euler hint | Ed | M | — | BH1 Ed1-r1-3…6 | 📐 plan `code-foundations/BH1-Ed2/plan.md` (Claude 2026-12-03) |
+| BH1-Ed3 | Play seals Save/Undo/Delete/Duplicate; project switch stops Play | Ed | M | — | BH1 Ed2-r1-0,1 | 📐 plan `code-foundations/BH1-Ed3/plan.md` (Claude 2026-12-03) |
+| BH1-Ed4 | duplicate child pose, snap prefs, orphaned OPFS projects, root name | Ed | M | — | BH1 Ed2-r1-2,3,5,6 | 📐 plan `code-foundations/BH1-Ed4/plan.md` (Claude 2026-12-03) |
+| BH1-DEd | DEBT -74/-75/-77: Code tab across project switch, library add, stamp | Ed | S | — | BH1 DEBT | 📐 plan `code-foundations/BH1-DEd/plan.md` (Claude 2026-12-03) |
+| BH1-P1 | bulk live-key, placeholder ADMIN_TOKEN, id slug, category_label | P | M | — | BH1 P1-r1-0,1,4,5 | 📐 plan `code-foundations/BH1-P1/plan.md` (Claude 2026-12-03) |
 | BH1-P2 | import-release-assets partial exit; /editor redirect keeps https | P | S | — | BH1 P1-r1-2,3 | ⬜ small, no plan (Claude) |
-| BH1-P3 | meta title trim, publish versionId, telemetry in-flight end, draft preview | P | S | — | BH1 P2-* | 🧠 |
+| BH1-P3 | meta title trim, publish versionId, telemetry in-flight end, draft preview | P | S | — | BH1 P2-* | 📐 plan `code-foundations/BH1-P3/plan.md` (Claude 2026-12-03) |
 | BH1-DP | DEBT -69/-cr7: restore hint quoted for cmd.exe, LTI notice on deployment-id order | P | S | — | BH1 DEBT | ⬜ small, no plan (Claude) |
-| BH1-SC1 | GasTheory piston, Optics dt, NaCl 1331, ethane staggered, F₂ fact, manifest glob | SC | M | — | BH1 SC1, SC2-r1-2,3,5,6,8 | 🧠 |
-| BH1-SC2 | AtomStructure neutrons, Mechanics Space, Circuits toggle, DNA Auto label | SC | S | — | BH1 SC2-r1-0,1,4,7 | 🧠 |
+| BH1-SC1 | GasTheory piston, Optics dt, NaCl 1331, ethane staggered, F₂ fact, manifest glob | SC | M | — | BH1 SC1, SC2-r1-2,3,5,6,8 | 📐 plan `code-foundations/BH1-SC1/plan.md` (Claude 2026-12-03) |
+| BH1-SC2 | AtomStructure neutrons, Mechanics Space, Circuits toggle, DNA Auto label | SC | S | — | BH1 SC2-r1-0,1,4,7 | 📐 plan `code-foundations/BH1-SC2/plan.md` (Claude 2026-12-03) |
 | BH1-Ed5 | editor Play loop runs the engine phases it skips (Animator, particles, Input, timed Destroy, fixed-step deltaTime) — needs a public engine loop API; after MS-3 | Ed+E | M | MS-3 | BH1 Ed2-r1-4 | 🧠 after MS-3 (needs an engine loop API) |
 
 ---
