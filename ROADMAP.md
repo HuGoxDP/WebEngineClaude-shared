@@ -304,7 +304,7 @@ WebEngineTS PR #3 `7227c05`. Plans: `code-foundations/<ID>/plan.md`; a 🧠 row 
 | ID | Task | Repo | Size | Depends | Source | Status |
 |---|---|---|---|---|---|---|
 | BH1-E1a | loop: timeScale scales the fixed step; fixedDeltaTime/maximumDeltaTime used | E | M | — | BH1 E1-r1-0,1 | 📐 plan `code-foundations/BH1-E1a/plan.md` (Claude 2026-12-03) |
-| BH1-E1b | coroutines safe under stop*, WaitForSeconds reusable, yield null waits a frame, all Start before Update | E | M | BH1-E1a | BH1 E1-r1-2,3,4,7 | 📐 plan `code-foundations/BH1-E1b/plan.md` (Claude 2026-12-03) |
+| BH1-E1b | coroutines safe under stop*, WaitForSeconds reusable, yield null waits a frame, all Start before Update | E | M | BH1-E1a | BH1 E1-r1-2,3,4,7 | 🟡 W1 2026-12-03 — 📐 plan `code-foundations/BH1-E1b/plan.md` (Claude 2026-12-03) |
 | BH1-E1c | DontDestroyOnLoad(component) keeps the root; moved roots re-home descendants | E | S | — | BH1 E1-r1-5,6 | 📐 plan `code-foundations/BH1-E1c/plan.md` (Claude 2026-12-03) |
 | BH1-E2b | lookRotation NaN, dirty-mode ancestors, setParent cycles, deltaAngle, smoothDamp alias, euler [0,360) | E | M | — | BH1 E2-r1-2…7 | 📐 plan `code-foundations/BH1-E2b/plan.md` (Claude 2026-12-03) |
 | BH1-E3 | input: gamepad NaN/Y sign, dispose state, mouseup off canvas, rect, touch Began, wheel, unmatched Up | E | M | — | BH1 E3-* | 📐 plan `code-foundations/BH1-E3/plan.md` (Claude 2026-12-03) |
