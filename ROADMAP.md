@@ -295,53 +295,40 @@ plan §6, §6a, §10).
 
 ---
 
-## BH1 — bug-hunt fixes = milestone MS-3 *(found 2026-12-03)*
+## M8 — BH1 bug-hunt fixes = milestone MS-3 *(found 2026-12-03)*
 
-90 confirmed bugs with repros: `code-foundations/BH1/findings.md`. Spec: `.workers/milestones/MS-3/spec.md` — **MS-3 active since 2026-12-03T16:53Z**.
-BH1-E2 (translate, setPositionAndRotation) ✅ landed 2026-12-03, WebEngineTS PR #3 `7227c05`.
+90 confirmed bugs with repros: `code-foundations/BH1/findings.md`. Spec: `.workers/milestones/MS-3/spec.md`,
+**MS-3 active since 2026-12-03T16:53Z**. BH1-E2 (translate, setPositionAndRotation) ✅ landed 2026-12-03,
+WebEngineTS PR #3 `7227c05`. Plans: `code-foundations/<ID>/plan.md`; a 🧠 row turns 📐 when its plan lands.
 
-| Row | Repo | What | Findings |
-|---|---|---|---|
-| 🧠 BH1-E1a | E | loop: timeScale scales the fixed step; fixedDeltaTime/maximumDeltaTime used | E1-r1-0,1 |
-| 🧠 BH1-E1b | E | coroutines safe under stop*, WaitForSeconds reusable, yield null waits a frame, all Start before Update | E1-r1-2,3,4,7 |
-| 🧠 BH1-E1c | E | DontDestroyOnLoad(component) keeps the root; moved roots re-home descendants | E1-r1-5,6 |
-| 🧠 BH1-E2b | E | lookRotation NaN, dirty-mode ancestors, setParent cycles, deltaAngle, smoothDamp alias, euler [0,360) | E2-r1-2…7 |
-| 🧠 BH1-E3 | E | input: gamepad NaN/Y sign, dispose state, mouseup off canvas, rect, touch Began, wheel, unmatched Up | E3-* |
-| 🧠 BH1-E4 | E | UI: layout pivot, ScrollRect wheel, sibling order, Dropdown wheel, Scrollbar grab, Radial90 ccw | E4-* |
-| 🧠 BH1-E5a | E | material clone keeps class, opaque alphaTest 0, submesh groups | E5-r1-0,1,2 |
-| 🧠 BH1-E5b | E | skybox null, sRGB clear colour and cubemaps, PostEffect.enabled, ambientColor | E5-r1-3…7 |
-| 🧠 BH1-E6 | E | async awake gating, pre-linker side-effect imports, Gradient.mode, array asset slot | E6-* |
-| 🧠 BH1-E7a | E | physics: drag mapping, sleep exit, addForceAtPosition, contact normal, layer change | E7-r1-0,1,5,6,7 |
-| 🧠 BH1-E7b | E | POVAim/FlyBody direction, velocityOverLifetime per second, stop() keeps simulating | E7-r1-2,3,4 |
-| 🧠 BH1-E8 | E | .cjs build, missing exports, default object, TTFF at first frame, shoot.mjs path | E8-* |
-| 🧠 BH1-DE1 | E | DEBT -53/-80/-62: static reset on dispose, unload during imports | DEBT |
-| 🧠 BH1-DE2 | E | DEBT -63/-81: readPixels negative source, LOD when main target destroyed | DEBT |
-| 🧠 BH1-Ed1 | Ed | rotate handle quaternion mirror, return-to-start drag, pan direction | Ed1-r1-0,1,2 |
-| 🧠 BH1-Ed2 | Ed | picking inactive, group outline, hierarchy multi right-click, inspector euler hint | Ed1-r1-3…6 |
-| 🧠 BH1-Ed3 | Ed | Play seals Save/Undo/Delete/Duplicate; project switch stops Play | Ed2-r1-0,1 |
-| 🧠 BH1-Ed4 | Ed | duplicate child pose, snap prefs, orphaned OPFS projects, root name | Ed2-r1-2,3,5,6 |
-| 🧠 BH1-DEd | Ed | DEBT -74/-75/-77: Code tab across project switch, library add, stamp | DEBT |
-| 🧠 BH1-P1 | P | bulk live-key, placeholder ADMIN_TOKEN, id slug, category_label | P1-r1-0,1,4,5 |
-| ⬜ small, no plan (Claude) BH1-P2 | P | import-release-assets partial exit; /editor redirect keeps https | P1-r1-2,3 |
-| 🧠 BH1-P3 | P | meta title trim, publish versionId, telemetry in-flight end, draft preview | P2-* |
-| ⬜ small, no plan (Claude) BH1-DP | P | DEBT -69/-cr7: restore hint quoted for cmd.exe, LTI notice on deployment-id order | DEBT |
-| 🧠 BH1-SC1 | SC | GasTheory piston, Optics dt, NaCl 1331, ethane staggered, F₂ fact, manifest glob | SC1, SC2-r1-2,3,5,6,8 |
-| 🧠 BH1-SC2 | SC | AtomStructure neutrons, Mechanics Space, Circuits toggle, DNA Auto label | SC2-r1-0,1,4,7 |
-| 🧠 BH1-Ed5 | Ed+E | editor Play loop runs the engine phases it skips (Animator, particles, Input, timed Destroy, fixed-step deltaTime) — needs a public engine loop API; after MS-3 | Ed2-r1-4 |
-
----|---|---|---|
-| ⬜ BH1-E1 | E core: loop, timeScale, coroutines, DontDestroyOnLoad | 8 | timeScale does not pause physics or fixedUpdate |
-| 🟡 BH1-E2 | E Transform/math | 8 (translate + setPositionAndRotation fixed, `bh1-transform`) | **critical**: `Transform.translate` flips Z; `setPositionAndRotation` under a parent is wrong |
-| ⬜ BH1-E3 | E Input / Gamepad / Touch | 9 | input state survives dispose; a mouse button stays held after mouseup off the canvas |
-| ⬜ BH1-E4 | E UI | 6 | layout pivot counted twice; ScrollRect wheel goes the wrong way; sibling order is ignored |
-| ⬜ BH1-E5 | E graphics | 8 | `material.clone()` loses the subclass; opaque material gets alphaTest 0.5; multi-material meshes draw nothing |
-| ⬜ BH1-E6 | E scenario / serialization | 4 | update runs while an async `awake` is still pending |
-| ⬜ BH1-E7 | E physics / particles / cinemachine | 8 | drag above 1 gives NaN; POVAim yaw is inverted |
-| ⬜ BH1-E8 | E package / player | 5 | `require("WebEngineTS")` returns an empty module |
-| ⬜ BH1-Ed | Ed scene view + services | 13 | rotate handle turns backwards; Play survives a project switch |
-| ⬜ BH1-P | P frontend | 3 | publish approve omits `versionId` |
-| ⬜ BH1-SC | SC tooling | 1 | a priority glob over-matches |
-| ⬜ BH1-U | P backend (7), SC scenarios (9), Ed save in Play (1) | 17 (re-verified) | Ctrl+S during Play writes the simulated world to disk; a revoked key keeps bulk-deleting; GasTheory piston does no work |
+| ID | Task | Repo | Size | Depends | Source | Status |
+|---|---|---|---|---|---|---|
+| BH1-E1a | loop: timeScale scales the fixed step; fixedDeltaTime/maximumDeltaTime used | E | M | — | BH1 E1-r1-0,1 | 🧠 |
+| BH1-E1b | coroutines safe under stop*, WaitForSeconds reusable, yield null waits a frame, all Start before Update | E | M | — | BH1 E1-r1-2,3,4,7 | 🧠 |
+| BH1-E1c | DontDestroyOnLoad(component) keeps the root; moved roots re-home descendants | E | S | — | BH1 E1-r1-5,6 | 🧠 |
+| BH1-E2b | lookRotation NaN, dirty-mode ancestors, setParent cycles, deltaAngle, smoothDamp alias, euler [0,360) | E | M | — | BH1 E2-r1-2…7 | 🧠 |
+| BH1-E3 | input: gamepad NaN/Y sign, dispose state, mouseup off canvas, rect, touch Began, wheel, unmatched Up | E | M | — | BH1 E3-* | 🧠 |
+| BH1-E4 | UI: layout pivot, ScrollRect wheel, sibling order, Dropdown wheel, Scrollbar grab, Radial90 ccw | E | M | — | BH1 E4-* | 🧠 |
+| BH1-E5a | material clone keeps class, opaque alphaTest 0, submesh groups | E | M | — | BH1 E5-r1-0,1,2 | 🧠 |
+| BH1-E5b | skybox null, sRGB clear colour and cubemaps, PostEffect.enabled, ambientColor | E | M | — | BH1 E5-r1-3…7 | 🧠 |
+| BH1-E6 | async awake gating, pre-linker side-effect imports, Gradient.mode, array asset slot | E | M | — | BH1 E6-* | 🧠 |
+| BH1-E7a | physics: drag mapping, sleep exit, addForceAtPosition, contact normal, layer change | E | M | — | BH1 E7-r1-0,1,5,6,7 | 🧠 |
+| BH1-E7b | POVAim/FlyBody direction, velocityOverLifetime per second, stop() keeps simulating | E | S | — | BH1 E7-r1-2,3,4 | 🧠 |
+| BH1-E8 | .cjs build, missing exports, default object, TTFF at first frame, shoot.mjs path | E | S | — | BH1 E8-* | 🧠 |
+| BH1-DE1 | DEBT -53/-80/-62: static reset on dispose, unload during imports | E | S | — | BH1 DEBT | 🧠 |
+| BH1-DE2 | DEBT -63/-81: readPixels negative source, LOD when main target destroyed | E | S | — | BH1 DEBT | 🧠 |
+| BH1-Ed1 | rotate handle quaternion mirror, return-to-start drag, pan direction | Ed | M | — | BH1 Ed1-r1-0,1,2 | 🧠 |
+| BH1-Ed2 | picking inactive, group outline, hierarchy multi right-click, inspector euler hint | Ed | M | — | BH1 Ed1-r1-3…6 | 🧠 |
+| BH1-Ed3 | Play seals Save/Undo/Delete/Duplicate; project switch stops Play | Ed | M | — | BH1 Ed2-r1-0,1 | 🧠 |
+| BH1-Ed4 | duplicate child pose, snap prefs, orphaned OPFS projects, root name | Ed | M | — | BH1 Ed2-r1-2,3,5,6 | 🧠 |
+| BH1-DEd | DEBT -74/-75/-77: Code tab across project switch, library add, stamp | Ed | S | — | BH1 DEBT | 🧠 |
+| BH1-P1 | bulk live-key, placeholder ADMIN_TOKEN, id slug, category_label | P | M | — | BH1 P1-r1-0,1,4,5 | 🧠 |
+| BH1-P2 | import-release-assets partial exit; /editor redirect keeps https | P | S | — | BH1 P1-r1-2,3 | ⬜ small, no plan (Claude) |
+| BH1-P3 | meta title trim, publish versionId, telemetry in-flight end, draft preview | P | S | — | BH1 P2-* | 🧠 |
+| BH1-DP | DEBT -69/-cr7: restore hint quoted for cmd.exe, LTI notice on deployment-id order | P | S | — | BH1 DEBT | ⬜ small, no plan (Claude) |
+| BH1-SC1 | GasTheory piston, Optics dt, NaCl 1331, ethane staggered, F₂ fact, manifest glob | SC | M | — | BH1 SC1, SC2-r1-2,3,5,6,8 | 🧠 |
+| BH1-SC2 | AtomStructure neutrons, Mechanics Space, Circuits toggle, DNA Auto label | SC | S | — | BH1 SC2-r1-0,1,4,7 | 🧠 |
+| BH1-Ed5 | editor Play loop runs the engine phases it skips (Animator, particles, Input, timed Destroy, fixed-step deltaTime) — needs a public engine loop API; after MS-3 | Ed+E | M | MS-3 | BH1 Ed2-r1-4 | 🧠 after MS-3 (needs an engine loop API) |
 
 ---
 
