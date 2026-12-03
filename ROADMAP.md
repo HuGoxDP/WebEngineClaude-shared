@@ -295,12 +295,41 @@ plan §6, §6a, §10).
 
 ---
 
-## BH1 — bug-hunt findings, MS-3 candidates *(found 2026-12-03)*
+## BH1 — bug-hunt fixes = milestone MS-3 *(found 2026-12-03)*
 
-73 confirmed bugs plus 17 unverified ones, with a repro test for each confirmed bug: `code-foundations/BH1/findings.md`. Batch them into milestone rows by part. Each fix lands with its repro turned into a real test.
+90 confirmed bugs with repros: `code-foundations/BH1/findings.md`. Spec: `.workers/milestones/MS-3/spec.md`.
+BH1-E2 (translate, setPositionAndRotation) ✅ landed 2026-12-03, WebEngineTS PR #3 `7227c05`.
 
-| Row | Part | Confirmed | Worst |
+| Row | Repo | What | Findings |
 |---|---|---|---|
+| 🧠 BH1-E1a | E | loop: timeScale scales the fixed step; fixedDeltaTime/maximumDeltaTime used | E1-r1-0,1 |
+| 🧠 BH1-E1b | E | coroutines safe under stop*, WaitForSeconds reusable, yield null waits a frame, all Start before Update | E1-r1-2,3,4,7 |
+| 🧠 BH1-E1c | E | DontDestroyOnLoad(component) keeps the root; moved roots re-home descendants | E1-r1-5,6 |
+| 🧠 BH1-E2b | E | lookRotation NaN, dirty-mode ancestors, setParent cycles, deltaAngle, smoothDamp alias, euler [0,360) | E2-r1-2…7 |
+| 🧠 BH1-E3 | E | input: gamepad NaN/Y sign, dispose state, mouseup off canvas, rect, touch Began, wheel, unmatched Up | E3-* |
+| 🧠 BH1-E4 | E | UI: layout pivot, ScrollRect wheel, sibling order, Dropdown wheel, Scrollbar grab, Radial90 ccw | E4-* |
+| 🧠 BH1-E5a | E | material clone keeps class, opaque alphaTest 0, submesh groups | E5-r1-0,1,2 |
+| 🧠 BH1-E5b | E | skybox null, sRGB clear colour and cubemaps, PostEffect.enabled, ambientColor | E5-r1-3…7 |
+| 🧠 BH1-E6 | E | async awake gating, pre-linker side-effect imports, Gradient.mode, array asset slot | E6-* |
+| 🧠 BH1-E7a | E | physics: drag mapping, sleep exit, addForceAtPosition, contact normal, layer change | E7-r1-0,1,5,6,7 |
+| 🧠 BH1-E7b | E | POVAim/FlyBody direction, velocityOverLifetime per second, stop() keeps simulating | E7-r1-2,3,4 |
+| 🧠 BH1-E8 | E | .cjs build, missing exports, default object, TTFF at first frame, shoot.mjs path | E8-* |
+| 🧠 BH1-DE1 | E | DEBT -53/-80/-62: static reset on dispose, unload during imports | DEBT |
+| 🧠 BH1-DE2 | E | DEBT -63/-81: readPixels negative source, LOD when main target destroyed | DEBT |
+| 🧠 BH1-Ed1 | Ed | rotate handle quaternion mirror, return-to-start drag, pan direction | Ed1-r1-0,1,2 |
+| 🧠 BH1-Ed2 | Ed | picking inactive, group outline, hierarchy multi right-click, inspector euler hint | Ed1-r1-3…6 |
+| 🧠 BH1-Ed3 | Ed | Play seals Save/Undo/Delete/Duplicate; project switch stops Play | Ed2-r1-0,1 |
+| 🧠 BH1-Ed4 | Ed | duplicate child pose, snap prefs, orphaned OPFS projects, root name | Ed2-r1-2,3,5,6 |
+| 🧠 BH1-DEd | Ed | DEBT -74/-75/-77: Code tab across project switch, library add, stamp | DEBT |
+| 🧠 BH1-P1 | P | bulk live-key, placeholder ADMIN_TOKEN, id slug, category_label | P1-r1-0,1,4,5 |
+| ⬜ small, no plan (Claude) BH1-P2 | P | import-release-assets partial exit; /editor redirect keeps https | P1-r1-2,3 |
+| 🧠 BH1-P3 | P | meta title trim, publish versionId, telemetry in-flight end, draft preview | P2-* |
+| ⬜ small, no plan (Claude) BH1-DP | P | DEBT -46/-59/-65/-66: restore verified dir, LTI flag check, moodle trim | DEBT |
+| 🧠 BH1-SC1 | SC | GasTheory piston, Optics dt, NaCl 1331, ethane staggered, F₂ fact, manifest glob | SC1, SC2-r1-2,3,5,6,8 |
+| 🧠 BH1-SC2 | SC | AtomStructure neutrons, Mechanics Space, Circuits toggle, DNA Auto label | SC2-r1-0,1,4,7 |
+| 🧠 BH1-Ed5 | Ed+E | editor Play loop runs the engine phases it skips (Animator, particles, Input, timed Destroy, fixed-step deltaTime) — needs a public engine loop API; after MS-3 | Ed2-r1-4 |
+
+---|---|---|---|
 | ⬜ BH1-E1 | E core: loop, timeScale, coroutines, DontDestroyOnLoad | 8 | timeScale does not pause physics or fixedUpdate |
 | 🟡 BH1-E2 | E Transform/math | 8 (translate + setPositionAndRotation fixed, `bh1-transform`) | **critical**: `Transform.translate` flips Z; `setPositionAndRotation` under a parent is wrong |
 | ⬜ BH1-E3 | E Input / Gamepad / Touch | 9 | input state survives dispose; a mouse button stays held after mouseup off the canvas |
