@@ -303,19 +303,19 @@ WebEngineTS PR #3 `7227c05`. Plans: `code-foundations/<ID>/plan.md`; a 🧠 row 
 
 | ID | Task | Repo | Size | Depends | Source | Status |
 |---|---|---|---|---|---|---|
-| BH1-E1a | loop: timeScale scales the fixed step; fixedDeltaTime/maximumDeltaTime used | E | M | — | BH1 E1-r1-0,1 | 🧠 |
-| BH1-E1b | coroutines safe under stop*, WaitForSeconds reusable, yield null waits a frame, all Start before Update | E | M | — | BH1 E1-r1-2,3,4,7 | 🧠 |
+| BH1-E1a | loop: timeScale scales the fixed step; fixedDeltaTime/maximumDeltaTime used | E | M | — | BH1 E1-r1-0,1 | 📐 plan `code-foundations/BH1-E1a/plan.md` (Claude 2026-12-03) |
+| BH1-E1b | coroutines safe under stop*, WaitForSeconds reusable, yield null waits a frame, all Start before Update | E | M | BH1-E1a | BH1 E1-r1-2,3,4,7 | 📐 plan `code-foundations/BH1-E1b/plan.md` (Claude 2026-12-03) |
 | BH1-E1c | DontDestroyOnLoad(component) keeps the root; moved roots re-home descendants | E | S | — | BH1 E1-r1-5,6 | 📐 plan `code-foundations/BH1-E1c/plan.md` (Claude 2026-12-03) |
 | BH1-E2b | lookRotation NaN, dirty-mode ancestors, setParent cycles, deltaAngle, smoothDamp alias, euler [0,360) | E | M | — | BH1 E2-r1-2…7 | 📐 plan `code-foundations/BH1-E2b/plan.md` (Claude 2026-12-03) |
 | BH1-E3 | input: gamepad NaN/Y sign, dispose state, mouseup off canvas, rect, touch Began, wheel, unmatched Up | E | M | — | BH1 E3-* | 📐 plan `code-foundations/BH1-E3/plan.md` (Claude 2026-12-03) |
 | BH1-E4 | UI: layout pivot, ScrollRect wheel, sibling order, Dropdown wheel, Scrollbar grab, Radial90 ccw | E | M | — | BH1 E4-* | 📐 plan `code-foundations/BH1-E4/plan.md` (Claude 2026-12-03) |
 | BH1-E5a | material clone keeps class, opaque alphaTest 0, submesh groups | E | M | — | BH1 E5-r1-0,1,2 | 📐 plan `code-foundations/BH1-E5a/plan.md` (Claude 2026-12-03) |
 | BH1-E5b | skybox null, sRGB clear colour and cubemaps, PostEffect.enabled, ambientColor | E | M | — | BH1 E5-r1-3…7 | 📐 plan `code-foundations/BH1-E5b/plan.md` (Claude 2026-12-03) |
-| BH1-E6 | async awake gating, pre-linker side-effect imports, Gradient.mode, array asset slot | E | M | — | BH1 E6-* | 🧠 |
-| BH1-E7a | physics: drag mapping, sleep exit, addForceAtPosition, contact normal, layer change | E | M | — | BH1 E7-r1-0,1,5,6,7 | 🧠 |
+| BH1-E6 | async awake gating, pre-linker side-effect imports, Gradient.mode, array asset slot | E | M | — | BH1 E6-* | 📐 plan `code-foundations/BH1-E6/plan.md` (Claude 2026-12-03) |
+| BH1-E7a | physics: drag mapping, sleep exit, addForceAtPosition, contact normal, layer change | E | M | — | BH1 E7-r1-0,1,5,6,7 | 📐 plan `code-foundations/BH1-E7a/plan.md` (Claude 2026-12-03) |
 | BH1-E7b | POVAim/FlyBody direction, velocityOverLifetime per second, stop() keeps simulating | E | S | — | BH1 E7-r1-2,3,4 | 📐 plan `code-foundations/BH1-E7b/plan.md` (Claude 2026-12-03) |
 | BH1-E8 | .cjs build, missing exports, default object, TTFF at first frame, shoot.mjs path | E | S | — | BH1 E8-* | 📐 plan `code-foundations/BH1-E8/plan.md` (Claude 2026-12-03) |
-| BH1-DE1 | DEBT -53/-80/-62: static reset on dispose, unload during imports | E | S | — | BH1 DEBT | 📐 plan `code-foundations/BH1-DE1/plan.md` (Claude 2026-12-03) |
+| BH1-DE1 | DEBT -53/-80/-62: static reset on dispose, unload during imports | E | S | BH1-E6 | BH1 DEBT | 📐 plan `code-foundations/BH1-DE1/plan.md` (Claude 2026-12-03) |
 | BH1-DE2 | DEBT -63/-81: readPixels negative source, LOD when main target destroyed | E | S | — | BH1 DEBT | 📐 plan `code-foundations/BH1-DE2/plan.md` (Claude 2026-12-03) |
 | BH1-Ed1 | rotate handle quaternion mirror, return-to-start drag, pan direction | Ed | M | — | BH1 Ed1-r1-0,1,2 | 📐 plan `code-foundations/BH1-Ed1/plan.md` (Claude 2026-12-03) |
 | BH1-Ed2 | picking inactive, group outline, hierarchy multi right-click, inspector euler hint | Ed | M | — | BH1 Ed1-r1-3…6 | 📐 plan `code-foundations/BH1-Ed2/plan.md` (Claude 2026-12-03) |
