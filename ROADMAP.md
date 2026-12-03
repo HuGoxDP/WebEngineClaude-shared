@@ -308,7 +308,7 @@ WebEngineTS PR #3 `7227c05`. Plans: `code-foundations/<ID>/plan.md`; a 🧠 row 
 | BH1-E1c | DontDestroyOnLoad(component) keeps the root; moved roots re-home descendants | E | S | — | BH1 E1-r1-5,6 | 📐 plan `code-foundations/BH1-E1c/plan.md` (Claude 2026-12-03) |
 | BH1-E2b | lookRotation NaN, dirty-mode ancestors, setParent cycles, deltaAngle, smoothDamp alias, euler [0,360) | E | M | — | BH1 E2-r1-2…7 | 📐 plan `code-foundations/BH1-E2b/plan.md` (Claude 2026-12-03) |
 | BH1-E3 | input: gamepad NaN/Y sign, dispose state, mouseup off canvas, rect, touch Began, wheel, unmatched Up | E | M | — | BH1 E3-* | 📐 plan `code-foundations/BH1-E3/plan.md` (Claude 2026-12-03) |
-| BH1-E4 | UI: layout pivot, ScrollRect wheel, sibling order, Dropdown wheel, Scrollbar grab, Radial90 ccw | E | M | — | BH1 E4-* | 📐 plan `code-foundations/BH1-E4/plan.md` (Claude 2026-12-03) |
+| BH1-E4 | UI: layout pivot, ScrollRect wheel, sibling order, Dropdown wheel, Scrollbar grab, Radial90 ccw | E | M | — | BH1 E4-* | 🟡 W5 2026-12-03 — 📐 plan `code-foundations/BH1-E4/plan.md` (Claude 2026-12-03) |
 | BH1-E5a | material clone keeps class, opaque alphaTest 0, submesh groups | E | M | — | BH1 E5-r1-0,1,2 | 📐 plan `code-foundations/BH1-E5a/plan.md` (Claude 2026-12-03) |
 | BH1-E5b | skybox null, sRGB clear colour and cubemaps, PostEffect.enabled, ambientColor | E | M | — | BH1 E5-r1-3…7 | 📐 plan `code-foundations/BH1-E5b/plan.md` (Claude 2026-12-03) |
 | BH1-E6 | async awake gating, pre-linker side-effect imports, Gradient.mode, array asset slot | E | M | — | BH1 E6-* | 📐 plan `code-foundations/BH1-E6/plan.md` (Claude 2026-12-03) |
