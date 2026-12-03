@@ -314,7 +314,7 @@ WebEngineTS PR #3 `7227c05`. Plans: `code-foundations/<ID>/plan.md`; a 🧠 row 
 | BH1-E6 | async awake gating, pre-linker side-effect imports, Gradient.mode, array asset slot | E | M | — | BH1 E6-* | 📐 plan `code-foundations/BH1-E6/plan.md` (Claude 2026-12-03) |
 | BH1-E7a | physics: drag mapping, sleep exit, addForceAtPosition, contact normal, layer change | E | M | — | BH1 E7-r1-0,1,5,6,7 | 📐 plan `code-foundations/BH1-E7a/plan.md` (Claude 2026-12-03) |
 | BH1-E7b | POVAim/FlyBody direction, velocityOverLifetime per second, stop() keeps simulating | E | S | — | BH1 E7-r1-2,3,4 | 📐 plan `code-foundations/BH1-E7b/plan.md` (Claude 2026-12-03) |
-| BH1-E8 | .cjs build, missing exports, default object, TTFF at first frame, shoot.mjs path | E | S | — | BH1 E8-* | 📐 plan `code-foundations/BH1-E8/plan.md` (Claude 2026-12-03) |
+| BH1-E8 | .cjs build, missing exports, default object, TTFF at first frame, shoot.mjs path | E | S | — | BH1 E8-* | 🟡 W7 2026-12-03 — 📐 plan `code-foundations/BH1-E8/plan.md` (Claude 2026-12-03) |
 | BH1-DE1 | DEBT -53/-80/-62: static reset on dispose, unload during imports | E | S | BH1-E6 | BH1 DEBT | 📐 plan `code-foundations/BH1-DE1/plan.md` (Claude 2026-12-03) |
 | BH1-DE2 | DEBT -63/-81: readPixels negative source, LOD when main target destroyed | E | S | — | BH1 DEBT | 📐 plan `code-foundations/BH1-DE2/plan.md` (Claude 2026-12-03) |
 | BH1-Ed1 | rotate handle quaternion mirror, return-to-start drag, pan direction | Ed | M | — | BH1 Ed1-r1-0,1,2 | 📐 plan `code-foundations/BH1-Ed1/plan.md` (Claude 2026-12-03) |
