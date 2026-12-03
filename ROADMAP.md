@@ -324,7 +324,7 @@ BH1-E2 (translate, setPositionAndRotation) ✅ landed 2026-12-03, WebEngineTS PR
 | 🧠 BH1-P1 | P | bulk live-key, placeholder ADMIN_TOKEN, id slug, category_label | P1-r1-0,1,4,5 |
 | ⬜ small, no plan (Claude) BH1-P2 | P | import-release-assets partial exit; /editor redirect keeps https | P1-r1-2,3 |
 | 🧠 BH1-P3 | P | meta title trim, publish versionId, telemetry in-flight end, draft preview | P2-* |
-| ⬜ small, no plan (Claude) BH1-DP | P | DEBT -46/-59/-65/-66: restore verified dir, LTI flag check, moodle trim | DEBT |
+| ⬜ small, no plan (Claude) BH1-DP | P | DEBT -69/-cr7: restore hint quoted for cmd.exe, LTI notice on deployment-id order | DEBT |
 | 🧠 BH1-SC1 | SC | GasTheory piston, Optics dt, NaCl 1331, ethane staggered, F₂ fact, manifest glob | SC1, SC2-r1-2,3,5,6,8 |
 | 🧠 BH1-SC2 | SC | AtomStructure neutrons, Mechanics Space, Circuits toggle, DNA Auto label | SC2-r1-0,1,4,7 |
 | 🧠 BH1-Ed5 | Ed+E | editor Play loop runs the engine phases it skips (Animator, particles, Input, timed Destroy, fixed-step deltaTime) — needs a public engine loop API; after MS-3 | Ed2-r1-4 |
