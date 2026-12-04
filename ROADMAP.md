@@ -320,7 +320,7 @@ WebEngineTS PR #3 `7227c05`. Plans: `code-foundations/<ID>/plan.md`; a 🧠 row 
 | BH1-Ed1 | rotate handle quaternion mirror, return-to-start drag, pan direction | Ed | M | — | BH1 Ed1-r1-0,1,2 | ✅ plan `code-foundations/BH1-Ed1/plan.md` (Claude 2026-12-03) |
 | BH1-Ed2 | picking inactive, group outline, hierarchy multi right-click, inspector euler hint | Ed | M | — | BH1 Ed1-r1-3…6 | ✅ plan `code-foundations/BH1-Ed2/plan.md` (Claude 2026-12-03) |
 | BH1-Ed3 | Play seals Save/Undo/Delete/Duplicate; project switch stops Play | Ed | M | — | BH1 Ed2-r1-0,1 | ✅ plan `code-foundations/BH1-Ed3/plan.md` (Claude 2026-12-03) |
-| BH1-Ed3r | Play-seal gaps from the Ed3 review: Open Scene and focus disk-check during Play, history records Play edits, toolbar Save and hierarchy menu enabled in Play | Ed | S | BH1-Ed3 | Claude review of 71fccc7 | 📐 plan `code-foundations/BH1-Ed3r/plan.md` (Claude 2026-12-04) |
+| BH1-Ed3r | Play-seal gaps from the Ed3 review: Open Scene and focus disk-check during Play, history records Play edits, toolbar Save and hierarchy menu enabled in Play | Ed | S | BH1-Ed3 | Claude review of 71fccc7 | 🟡 W9 2026-12-04 — 📐 plan `code-foundations/BH1-Ed3r/plan.md` (Claude 2026-12-04) |
 | BH1-Ed4 | duplicate child pose, snap prefs, orphaned OPFS projects, root name | Ed | M | — | BH1 Ed2-r1-2,3,5,6 | ✅ plan `code-foundations/BH1-Ed4/plan.md` (Claude 2026-12-03) |
 | BH1-DEd | DEBT -74/-75/-77: Code tab across project switch, library add, stamp | Ed | S | — | BH1 DEBT | ✅ landed ms/3 3b5a6d4 — 2026-12-04 |
 | BH1-P1 | bulk live-key, placeholder ADMIN_TOKEN, id slug, category_label | P | M | — | BH1 P1-r1-0,1,4,5 | ✅ plan `code-foundations/BH1-P1/plan.md` (Claude 2026-12-03) |
