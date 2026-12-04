@@ -321,7 +321,7 @@ WebEngineTS PR #3 `7227c05`. Plans: `code-foundations/<ID>/plan.md`; a 🧠 row 
 | BH1-Ed2 | picking inactive, group outline, hierarchy multi right-click, inspector euler hint | Ed | M | — | BH1 Ed1-r1-3…6 | ✅ plan `code-foundations/BH1-Ed2/plan.md` (Claude 2026-12-03) |
 | BH1-Ed3 | Play seals Save/Undo/Delete/Duplicate; project switch stops Play | Ed | M | — | BH1 Ed2-r1-0,1 | ✅ plan `code-foundations/BH1-Ed3/plan.md` (Claude 2026-12-03) |
 | BH1-Ed4 | duplicate child pose, snap prefs, orphaned OPFS projects, root name | Ed | M | — | BH1 Ed2-r1-2,3,5,6 | ✅ plan `code-foundations/BH1-Ed4/plan.md` (Claude 2026-12-03) |
-| BH1-DEd | DEBT -74/-75/-77: Code tab across project switch, library add, stamp | Ed | S | — | BH1 DEBT | 📐 plan `code-foundations/BH1-DEd/plan.md` (Claude 2026-12-03) |
+| BH1-DEd | DEBT -74/-75/-77: Code tab across project switch, library add, stamp | Ed | S | — | BH1 DEBT | 🟡 W1 2026-12-04 — 📐 plan `code-foundations/BH1-DEd/plan.md` (Claude 2026-12-03) |
 | BH1-P1 | bulk live-key, placeholder ADMIN_TOKEN, id slug, category_label | P | M | — | BH1 P1-r1-0,1,4,5 | ✅ plan `code-foundations/BH1-P1/plan.md` (Claude 2026-12-03) |
 | BH1-P2 | import-release-assets partial exit; /editor redirect keeps https | P | S | — | BH1 P1-r1-2,3 | ⬜ small, no plan (Claude) |
 | BH1-P3 | meta title trim, publish versionId, telemetry in-flight end, draft preview | P | S | — | BH1 P2-* | 📐 plan `code-foundations/BH1-P3/plan.md` (Claude 2026-12-03) |
