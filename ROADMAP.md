@@ -324,7 +324,7 @@ WebEngineTS PR #3 `7227c05`. Plans: `code-foundations/<ID>/plan.md`; a 🧠 row 
 | BH1-Ed4 | duplicate child pose, snap prefs, orphaned OPFS projects, root name | Ed | M | — | BH1 Ed2-r1-2,3,5,6 | ✅ plan `code-foundations/BH1-Ed4/plan.md` (Claude 2026-12-03) |
 | BH1-DEd | DEBT -74/-75/-77: Code tab across project switch, library add, stamp | Ed | S | — | BH1 DEBT | ✅ landed ms/3 3b5a6d4 — 2026-12-04 |
 | BH1-P1 | bulk live-key, placeholder ADMIN_TOKEN, id slug, category_label | P | M | — | BH1 P1-r1-0,1,4,5 | ✅ plan `code-foundations/BH1-P1/plan.md` (Claude 2026-12-03) |
-| BH1-P2 | import-release-assets partial exit; /editor redirect keeps https | P | S | — | BH1 P1-r1-2,3 | ⬜ small, no plan (Claude) |
+| BH1-P2 | import-release-assets partial exit; /editor redirect keeps https | P | S | — | BH1 P1-r1-2,3 | 🟡 W1 2026-12-04 — ⬜ small, no plan (Claude) |
 | BH1-P3 | meta title trim, publish versionId, telemetry in-flight end, draft preview | P | S | — | BH1 P2-* | ✅ landed ms/3 616bf3e (Claude, override: approve-body assertion) — 2026-12-04 |
 | BH1-DP | DEBT -69/-cr7: restore hint quoted for cmd.exe, LTI notice on deployment-id order | P | S | — | BH1 DEBT | ⬜ small, no plan (Claude) |
 | BH1-SC1 | GasTheory piston, Optics dt, NaCl 1331, ethane staggered, F₂ fact, manifest glob | SC | M | — | BH1 SC1, SC2-r1-2,3,5,6,8 | ✅ plan `code-foundations/BH1-SC1/plan.md` (Claude 2026-12-03) |
