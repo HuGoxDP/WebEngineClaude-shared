@@ -284,6 +284,12 @@ See `WebEngineTS/CHANGELOG.md` for `[0.1.0]` and the running `[Unreleased]` sect
 ---
 
 ## testv/virtual-lab — the platform
+### 2026-12-04
+- **MS-3 BH1-P1 (AC-36) — the catalog's bulk endpoints no longer bypass the caller's key.** Bulk
+  delete and bulk set-category re-check the key on the request they act on; the placeholder
+  `ADMIN_TOKEN` is refused, `POST /api/catalog` validates the id as a slug, and `PUT` keeps
+  `category_label` in step with the category.
+
 ### 2026-11-20
 - **M1.2r — plain `docker compose` commands in the self-host guide no longer silently drop the
   https/editor overlays.** `docs/self-host.md`: the HTTPS and editor sections now tell admins to
