@@ -307,7 +307,7 @@ WebEngineTS PR #3 `7227c05`. Plans: `code-foundations/<ID>/plan.md`; a 🧠 row 
 | BH1-E1b | coroutines safe under stop*, WaitForSeconds reusable, yield null waits a frame, all Start before Update | E | M | BH1-E1a | BH1 E1-r1-2,3,4,7 | 📐 plan `code-foundations/BH1-E1b/plan.md` (Claude 2026-12-03) |
 | BH1-E1c | DontDestroyOnLoad(component) keeps the root; moved roots re-home descendants | E | S | — | BH1 E1-r1-5,6 | ✅ plan `code-foundations/BH1-E1c/plan.md` (Claude 2026-12-03) |
 | BH1-E2b | lookRotation NaN, dirty-mode ancestors, setParent cycles, deltaAngle, smoothDamp alias, euler [0,360) | E | M | — | BH1 E2-r1-2…7 | ✅ plan `code-foundations/BH1-E2b/plan.md` (Claude 2026-12-03) |
-| BH1-E3 | input: gamepad NaN/Y sign, dispose state, mouseup off canvas, rect, touch Began, wheel, unmatched Up | E | M | — | BH1 E3-* | 📐 plan `code-foundations/BH1-E3/plan.md` (Claude 2026-12-03) |
+| BH1-E3 | input: gamepad NaN/Y sign, dispose state, mouseup off canvas, rect, touch Began, wheel, unmatched Up | E | M | — | BH1 E3-* | ✅ landed ms/3 dc0bf17 (Claude, override: Gamepad.test.ts flip; UI nav sign fix) — 2026-12-04 |
 | BH1-E4 | UI: layout pivot, ScrollRect wheel, sibling order, Dropdown wheel, Scrollbar grab, Radial90 ccw | E | M | — | BH1 E4-* | ✅ plan `code-foundations/BH1-E4/plan.md` (Claude 2026-12-03) |
 | BH1-E5a | material clone keeps class, opaque alphaTest 0, submesh groups | E | M | — | BH1 E5-r1-0,1,2 | ✅ plan `code-foundations/BH1-E5a/plan.md` (Claude 2026-12-03) |
 | BH1-E5b | skybox null, sRGB clear colour and cubemaps, PostEffect.enabled, ambientColor | E | M | — | BH1 E5-r1-3…7 | ✅ plan `code-foundations/BH1-E5b/plan.md` (Claude 2026-12-03) |
@@ -320,11 +320,12 @@ WebEngineTS PR #3 `7227c05`. Plans: `code-foundations/<ID>/plan.md`; a 🧠 row 
 | BH1-Ed1 | rotate handle quaternion mirror, return-to-start drag, pan direction | Ed | M | — | BH1 Ed1-r1-0,1,2 | ✅ plan `code-foundations/BH1-Ed1/plan.md` (Claude 2026-12-03) |
 | BH1-Ed2 | picking inactive, group outline, hierarchy multi right-click, inspector euler hint | Ed | M | — | BH1 Ed1-r1-3…6 | ✅ plan `code-foundations/BH1-Ed2/plan.md` (Claude 2026-12-03) |
 | BH1-Ed3 | Play seals Save/Undo/Delete/Duplicate; project switch stops Play | Ed | M | — | BH1 Ed2-r1-0,1 | ✅ plan `code-foundations/BH1-Ed3/plan.md` (Claude 2026-12-03) |
+| BH1-Ed3r | Play-seal gaps from the Ed3 review: Open Scene and focus disk-check during Play, history records Play edits, toolbar Save and hierarchy menu enabled in Play | Ed | S | BH1-Ed3 | Claude review of 71fccc7 | 📐 plan `code-foundations/BH1-Ed3r/plan.md` (Claude 2026-12-04) |
 | BH1-Ed4 | duplicate child pose, snap prefs, orphaned OPFS projects, root name | Ed | M | — | BH1 Ed2-r1-2,3,5,6 | ✅ plan `code-foundations/BH1-Ed4/plan.md` (Claude 2026-12-03) |
-| BH1-DEd | DEBT -74/-75/-77: Code tab across project switch, library add, stamp | Ed | S | — | BH1 DEBT | 📐 plan `code-foundations/BH1-DEd/plan.md` (Claude 2026-12-03) |
+| BH1-DEd | DEBT -74/-75/-77: Code tab across project switch, library add, stamp | Ed | S | — | BH1 DEBT | ✅ landed ms/3 3b5a6d4 — 2026-12-04 |
 | BH1-P1 | bulk live-key, placeholder ADMIN_TOKEN, id slug, category_label | P | M | — | BH1 P1-r1-0,1,4,5 | ✅ plan `code-foundations/BH1-P1/plan.md` (Claude 2026-12-03) |
 | BH1-P2 | import-release-assets partial exit; /editor redirect keeps https | P | S | — | BH1 P1-r1-2,3 | ⬜ small, no plan (Claude) |
-| BH1-P3 | meta title trim, publish versionId, telemetry in-flight end, draft preview | P | S | — | BH1 P2-* | 📐 plan `code-foundations/BH1-P3/plan.md` (Claude 2026-12-03) |
+| BH1-P3 | meta title trim, publish versionId, telemetry in-flight end, draft preview | P | S | — | BH1 P2-* | ✅ landed ms/3 616bf3e (Claude, override: approve-body assertion) — 2026-12-04 |
 | BH1-DP | DEBT -69/-cr7: restore hint quoted for cmd.exe, LTI notice on deployment-id order | P | S | — | BH1 DEBT | ⬜ small, no plan (Claude) |
 | BH1-SC1 | GasTheory piston, Optics dt, NaCl 1331, ethane staggered, F₂ fact, manifest glob | SC | M | — | BH1 SC1, SC2-r1-2,3,5,6,8 | ✅ plan `code-foundations/BH1-SC1/plan.md` (Claude 2026-12-03) |
 | BH1-SC2 | AtomStructure neutrons, Mechanics Space, Circuits toggle, DNA Auto label | SC | S | — | BH1 SC2-r1-0,1,4,7 | ✅ plan `code-foundations/BH1-SC2/plan.md` (Claude 2026-12-03) |
