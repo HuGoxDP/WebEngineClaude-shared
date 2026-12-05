@@ -327,7 +327,7 @@ WebEngineTS PR #3 `7227c05`. Plans: `code-foundations/<ID>/plan.md`; a 🧠 row 
 | BH1-P2 | import-release-assets partial exit; /editor redirect keeps https | P | S | — | BH1 P1-r1-2,3 | 🟡 W1 code-done 7ed7885, awaiting override landing (B-20261204T1958Z) |
 | BH1-P3 | meta title trim, publish versionId, telemetry in-flight end, draft preview | P | S | — | BH1 P2-* | ✅ landed ms/3 616bf3e (Claude, override: approve-body assertion) — 2026-12-04 |
 | BH1-DP | DEBT -69/-cr7: restore hint quoted for cmd.exe, LTI notice on deployment-id order | P | S | — | BH1 DEBT | 🟡 W2 code-done 7dde925, awaiting override landing (B-20261204T1958Z) |
-| BH1-SC1 | GasTheory piston, Optics dt, NaCl 1331, ethane staggered, F₂ fact, manifest glob | SC | M | — | BH1 SC1, SC2-r1-2,3,5,6,8 | 📐 plan `code-foundations/BH1-SC1/plan.md` (Claude 2026-12-03) |
+| BH1-SC1 | GasTheory piston, Optics dt, NaCl 1331, ethane staggered, F₂ fact, manifest glob | SC | M | — | BH1 SC1, SC2-r1-2,3,5,6,8 | 🟡 W6 2026-12-05 — 📐 plan `code-foundations/BH1-SC1/plan.md` (Claude 2026-12-03) |
 | BH1-SC2 | AtomStructure neutrons, Mechanics Space, Circuits toggle, DNA Auto label | SC | S | — | BH1 SC2-r1-0,1,4,7 | 📐 plan `code-foundations/BH1-SC2/plan.md` (Claude 2026-12-03) |
 | BH1-Ed5 | editor Play loop runs the engine phases it skips (Animator, particles, Input, timed Destroy, fixed-step deltaTime) — needs a public engine loop API; after MS-3 | Ed+E | M | MS-3 | BH1 Ed2-r1-4 | 🧠 after MS-3 (needs an engine loop API) |
 
