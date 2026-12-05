@@ -9,17 +9,19 @@ git clone "$gh/webengineclaude-shared.git" .claude-shared
 git clone -b master "$gh/WebEngineTS.git"       WebEngineTS
 git clone -b master "$gh/ScenarioCreator.git"   ScenarioCreator
 git clone -b master "$gh/WebEngineTSEditor.git" WebEngineTSEditor
+git clone -b main   "$gh/WebEngineTS-Agent.git" WebEngineTS-Agent
 New-Item -ItemType Directory -Force testv | Out-Null
 git clone -b main   "$gh/virtual-lab.git"       testv/virtual-lab
 
 Copy-Item .claude-shared/workspace/CLAUDE.md          ./CLAUDE.md -Force
 Copy-Item .claude-shared/workspace/WebEngine.code-workspace ./WebEngine.code-workspace -Force
+Copy-Item WebEngineTS-Agent/.mcp.example.json         ./.mcp.json -Force
 
 Push-Location WebEngineTS
 npm install
 npm run build
 Pop-Location
-foreach ($d in "ScenarioCreator", "WebEngineTSEditor/app", "testv/virtual-lab/frontend", "testv/virtual-lab/backend") {
+foreach ($d in "ScenarioCreator", "WebEngineTS-Agent", "WebEngineTSEditor/app", "testv/virtual-lab/frontend", "testv/virtual-lab/backend") {
     Push-Location $d; npm install; Pop-Location
 }
 # Fresh engine into every consumer (they are installed now, so it reinstalls them too).

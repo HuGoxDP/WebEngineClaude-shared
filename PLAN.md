@@ -275,6 +275,24 @@ with earlier runs.** Record the build stamp (`BuildInfo.version` / `builtAt`) wi
 
 ---
 
+## 5a. AI tooling, part 2 *(built by Claude, not the swarm)*
+
+Part 1 is done (engine `Debug` + `RuntimeBridge`, `docs/ai/`, WebEngineTS-Agent, see the changelog).
+Part 2 is listed in the "Part 2 plan" notes of `code-foundations/plans/2026-12-04-ai-tooling-foundation.md`
+and reasoned in `code-foundations/research/2026-12-04-ai-assistant-tooling.md`: bridge writes (`set`, `call`,
+`step`, `pause`, `scale`, `profile`); G10 and a seeded `Random`, fixed timestep, input record/replay; JSON
+Schemas and `scenario-lint`; source maps in ZIPs; `ScenarioTest`; visual regression (report-only until
+10 clean runs, with N6a); editor `__wetsEditor` API; bug hunter; perf gate; skills and AGENTS roles;
+`report_gap` as draft only.
+
+Review follow-ups from part 1, to settle first:
+- The `__webengine_bridge__` global name is configurable, so a scenario could shadow or replace it.
+- `Debug.capture._reset()` is reachable from scenario code.
+- `src` as an http(s) URL may reach localhost and internal hosts (documented, not blocked).
+- Blob-loaded scenario scripts carry no `//# sourceURL`, so stacks name the blob, not the file.
+
+---
+
 ## 6. Where the deep documents live
 
 Consolidating these would have put ~20k lines in shared context, so they stay put and are indexed

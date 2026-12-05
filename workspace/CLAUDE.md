@@ -12,6 +12,7 @@ repository itself; each subfolder is its own repo with its own `CLAUDE.md`. Copi
 | `WebEngineTS/` | engine + docs | `master` |
 | `ScenarioCreator/` | scenario content + ZIP builder | `master` |
 | `WebEngineTSEditor/` | editor (`app/` Angular) | `master` |
+| `WebEngineTS-Agent/` | AI tooling: scenario-run, webengine-mcp, wetools | `main` |
 | `testv/virtual-lab/` | student platform | `main` |
 | `.claude-shared/` | shared plan, task cards, gap registry | `main` |
 

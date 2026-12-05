@@ -17,7 +17,6 @@ were re-checked. The engine moves faster than any list describing it.
 | G5 | `Time.timeScale` survives `Application.dispose()` and the next scenario load — `Time._reset()` (`Time.ts:280`) has no caller, so a paused or slowed scenario leaks its scale into the next one in the same page | testv/virtual-lab | `0.1.0-local.1792706134341` | `testv/virtual-lab/docs/upstream/webenginets.md` §6 (the platform runs every scenario, restarts included, in a fresh player frame — player-isolation, virtual-lab 2bf3a12 — so the scale cannot leak there; the engine fix landed 2026-11-11 — `Application.dispose()` calls `Time._reset()` beside the other module resets (ROADMAP G5)) |
 | G7 | `TypeRegistry.register` logs a red "already registered" error on every script reload of a host, before the host can call `replace` | WebEngineTSEditor | WebEngineTS `db8aa0f` | `code-foundations/C4r16/research.md` (C4r19) |
 | G8 | `TypeRegistry` has no `unregister`, so the editor cannot drop the previous project's classes on a project switch | WebEngineTSEditor | WebEngineTS `db8aa0f` | `code-foundations/C4r11/research.md` |
-| G9 | `SceneSerializer` has no per-component isolation: a script constructor that throws aborts the rest of the scene | WebEngineTSEditor | WebEngineTS `db8aa0f` | `code-foundations/C4r11/research.md` (C4r10) |
 | G10 | `Input.getAxis` always returns 0: `Input._updateAxes` has no caller | WebEngineTSEditor | WebEngineTS `db8aa0f` | `code-foundations/INP1/research.md` (plan ready) |
 | G11 | `getComponent*` refuse an abstract base type at compile time (`new (...)=>T`), so `getComponentsInChildren(Renderer)` fails `tsc --strict` though the runtime lookup works | WebEngineTSEditor (MS-2 close review) | WebEngineTS ms/2 `9941e4b` | ROADMAP E-G11, C4r15b |
 
@@ -93,6 +92,7 @@ test are named here so a re-report can be answered without re-deriving anything.
 | No `script-src blob:` documentation | Stated on all `loadScenarioFrom*` entry points |
 | Basis transcoder needs `'unsafe-eval'` | Not the engine's to fix — it ships no transcoder |
 | G6 — The platform registers only the entry module's import graph (`Scenario._loadEntryPoint` is the only script `import()`), while the editor imports every `scripts/**` file — a component from a script nobody imports (every editor Library add) is `MissingComponent` on the platform | Scenario.run() imports every pre-linked script before awake; tests/ScenarioScriptRegistration.test.ts; reaches consumers with next release (A10c)
+| G9 — `SceneSerializer` had no per-component isolation: a script constructor that threw aborted the rest of the scene | Serialize isolates per field (component gets `error`), deserialize isolates per component (a throwing constructor becomes `MissingComponent` with its data). `tests/G9ComponentIsolation.test.ts`; reaches consumers with next release |
 
 **Anything that changes rendered output changes measured numbers.** G1, G3, the plane orientation
 and the second UV set all do — so a benchmark result is only comparable against another taken on
