@@ -310,7 +310,7 @@ WebEngineTS PR #3 `7227c05`. Plans: `code-foundations/<ID>/plan.md`; a 🧠 row 
 | BH1-E3 | input: gamepad NaN/Y sign, dispose state, mouseup off canvas, rect, touch Began, wheel, unmatched Up | E | M | — | BH1 E3-* | ✅ landed ms/3 dc0bf17 (Claude, override: Gamepad.test.ts flip; UI nav sign fix) — 2026-12-04 |
 | BH1-E4 | UI: layout pivot, ScrollRect wheel, sibling order, Dropdown wheel, Scrollbar grab, Radial90 ccw | E | M | — | BH1 E4-* | 📐 plan `code-foundations/BH1-E4/plan.md` (Claude 2026-12-03) |
 | BH1-E5a | material clone keeps class, opaque alphaTest 0, submesh groups | E | M | — | BH1 E5-r1-0,1,2 | 📐 plan `code-foundations/BH1-E5a/plan.md` (Claude 2026-12-03) |
-| BH1-E5b | skybox null, sRGB clear colour and cubemaps, PostEffect.enabled, ambientColor | E | M | — | BH1 E5-r1-3…7 | 📐 plan `code-foundations/BH1-E5b/plan.md` (Claude 2026-12-03) |
+| BH1-E5b | skybox null, sRGB clear colour and cubemaps, PostEffect.enabled, ambientColor | E | M | — | BH1 E5-r1-3…7 | 🟡 W4 2026-12-05 — 📐 plan `code-foundations/BH1-E5b/plan.md` (Claude 2026-12-03) |
 | BH1-E6 | async awake gating, pre-linker side-effect imports, Gradient.mode, array asset slot | E | M | — | BH1 E6-* | 📐 plan `code-foundations/BH1-E6/plan.md` (Claude 2026-12-03) |
 | BH1-E7a | physics: drag mapping, sleep exit, addForceAtPosition, contact normal, layer change | E | M | — | BH1 E7-r1-0,1,5,6,7 | 📐 plan `code-foundations/BH1-E7a/plan.md` (Claude 2026-12-03) |
 | BH1-E7b | POVAim/FlyBody direction, velocityOverLifetime per second, stop() keeps simulating | E | S | — | BH1 E7-r1-2,3,4 | 📐 plan `code-foundations/BH1-E7b/plan.md` (Claude 2026-12-03) |
