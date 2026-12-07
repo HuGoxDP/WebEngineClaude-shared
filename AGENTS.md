@@ -44,7 +44,7 @@ Details and an example: `scenario-guide.md`, section "Seeing what ran".
 ## Agent tools: WebEngineTS-Agent
 
 A separate repo (`WebEngineTS-Agent/` in the workspace) builds and runs a scenario headlessly and lets an
-assistant read what happened. Read-only: it never changes a running scenario. Full reference:
+assistant read what happened. Read-only by default; it can drive or change a scenario only with the `control` / `mutate` groups below. Full reference:
 `WebEngineTS-Agent/docs/tools.md`.
 
 - `webengine-mcp`: stdio MCP server, id `webengine`, registered by the workspace `.mcp.json`
@@ -64,7 +64,14 @@ assistant read what happened. Read-only: it never changes a running scenario. Fu
   (`session-lost`); timeouts say phase, `framesRun`, reason, hint. `wetools` exits 1 on a failed scenario;
   `batch` stops at the first failure (`--keep-going`).
 - `api_lookup` lists inherited members once, signatures, and `knownIssue` from `docs/ai/known-issues.json`.
-- Limit: the tools cannot inject clicks or keys; check UI by reading state.
+- Tool groups, chosen with `--caps` / `WETOOLS_CAPS`: `core` (always, plus `visible`), `control` (`pause`,
+  `resume`, `step`, `input`, `click`: drive the scenario, then inspect), `test` (`scenario_test`: runs the
+  scenario's `tests/*.ts`, packed with `build-package --with-tests`), `profile` (`profile`), `mutate` (`mutate`:
+  set/call/add/remove component; the engine accepts writes only with this cap). `screenshot` takes
+  camera/object/size; `wait_frames` takes pause/timeScale.
+- MCP resources `webengine://docs/{scenario-guide,llms,unity-map,known-issues,tools}` and prompt
+  `write-scenario`. Without Edge the browser falls back to Playwright's bundled Chromium
+  (`WETOOLS_BROWSER_CHANNEL=none` forces it).
 - opencode (the swarm): registered globally as `webengine`; tools are called as `tools.webengine.<tool>(args)`.
 - `scenario-run <folder|zip|url> [--frames N] [--shots 0,119] [--json r.json]`: one-shot run, report with
   `status`, logs, errors, scene tree, memory, screenshots. Exit 0 clean, 1 scenario error or timeout, 2 tool failure.

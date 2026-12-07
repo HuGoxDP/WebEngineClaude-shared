@@ -278,17 +278,15 @@ with earlier runs.** Record the build stamp (`BuildInfo.version` / `builtAt`) wi
 ## 5a. AI tooling, part 2 *(built by Claude, not the swarm)*
 
 Part 1 is done (engine `Debug` + `RuntimeBridge`, `docs/ai/`, WebEngineTS-Agent, see the changelog).
-Part 2 is listed in the "Part 2 plan" notes of `code-foundations/plans/2026-12-04-ai-tooling-foundation.md`
-and reasoned in `code-foundations/research/2026-12-04-ai-assistant-tooling.md`: bridge writes (`set`, `call`,
-`step`, `pause`, `scale`, `profile`); G10 and a seeded `Random`, fixed timestep, input record/replay; JSON
-Schemas and `scenario-lint`; `ScenarioTest`; visual regression (report-only until
-10 clean runs, with N6a); editor `__wetsEditor` API; bug hunter; perf gate; skills and AGENTS roles;
-`report_gap` as draft only.
+Part 2 control/test work is done (2026-12-07, `code-foundations/plans/2026-12-07-ai-tooling-p2-control.md`:
+bridge stepping and writes, seeded `Random`, G10, input and UI click, `ScenarioTest`, `profile`, tool groups,
+MCP resources, Chromium fallback). Still open from the "Part 2 plan" notes of
+`code-foundations/plans/2026-12-04-ai-tooling-foundation.md` (reasoned in
+`code-foundations/research/2026-12-04-ai-assistant-tooling.md`): input record/replay; JSON Schemas and
+`scenario-lint`; visual regression (report-only until 10 clean runs, with N6a); editor `__wetsEditor` API;
+bug hunter; perf gate; skills and AGENTS roles; `report_gap` as draft only.
 
-- **P2 AI tooling: step/pause/input injection (`scenario_test`, `profile`, `mutate`)** — research
-  `.code-foundations/research/2026-12-07-ai-tooling-improvements.md` §P2.
-- **AI docs:** Slider/Toggle snippet, `createPlane` default size, `setActive`, `Slider.value` vs
-  `onValueChanged`, tools.md default-root wording for worktrees.
+- **Agent repo has no CI** — Linux runs only in the monorepo.
 
 Review follow-up from part 1 still open: `src` as an http(s) URL may reach localhost and internal hosts
 (documented, not blocked; localhost dev servers are a real use).

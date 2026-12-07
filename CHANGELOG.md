@@ -15,6 +15,13 @@ Dates are commit dates. Anything that changes rendered output or a measured numb
 
 ## WebEngineTS — the engine
 
+### 2026-12-07 (AI tooling P2, release 0.3.0-local.1796675387966)
+- **Host-only bridge can drive a scenario:** `pause`/`resume`/`step(n, dt?)`/`timeScale`/`seed`, seedable `Random`,
+  input injection, UI click by path/ref, `visible`, sized capture, compact `profile`, and writes (set/call/add/remove
+  component) gated by the host. New `ScenarioTest` API: `tests/*.ts` in a scenario, run by the host.
+- **G10 fixed:** `Input.getAxis` works.
+- **AI docs:** Slider/Toggle snippet, `createPlane` 1×1, `setActive`, notify rules, "Driving a scenario (AI tools)".
+
 ### 2026-12-07 (AI tooling hardening)
 - **Bridge:** `query`, object refs, world pose, `scenario()` (the scenario's fields). New
   `docs/ai/known-issues.json`; `docs/ai/scenario-guide.md` gained UI button/alignment/anchor/keyboard/colour
@@ -590,6 +597,9 @@ See `WebEngineTS/CHANGELOG.md` for `[0.1.0]` and the running `[Unreleased]` sect
 
 ## ScenarioCreator — content and packaging
 
+### 2026-12-07 (AI tooling P2)
+- **`build-package --with-tests`** packs a scenario's `tests/` so the host can run them (`scenario_test`).
+
 ### 2026-12-07
 - **`build-package --source-maps`** packs scenario scripts with source maps, so runtime errors map to
   `scripts/<File>.ts:<line>`. Off by default; existing archives unchanged.
@@ -802,6 +812,13 @@ See `WebEngineTS/CHANGELOG.md` for `[0.1.0]` and the running `[Unreleased]` sect
   browser closes after 10 min; `wetools` exits 1 on failure, `batch` stops at the first (`--keep-going`).
 - **`api_lookup`** shows inherited members once, signatures and `knownIssue`; `wait_frames` takes `n` or
   `frames`; numeric/boolean args accept strings. Limit: no click/key injection yet.
+
+### 2026-12-07 (AI tooling P2)
+- **Tool groups** (`--caps` / `WETOOLS_CAPS`): core always (plus `visible`); `control` (`pause`, `resume`,
+  `step`, `input`, `click`); `test` (`scenario_test`); `profile` (`profile`); `mutate` (`mutate`, engine writes only
+  with this cap). `screenshot` takes camera/object/size; `wait_frames` takes pause/timeScale.
+- **MCP resources** `webengine://docs/{scenario-guide,llms,unity-map,known-issues,tools}` and prompt `write-scenario`.
+- **Browser fallback:** Playwright's bundled Chromium when Edge is missing (`WETOOLS_BROWSER_CHANNEL=none` forces it).
 
 ### 2026-12-07
 - **Compact report by default.** `scenario_run` / `scenario-run` keep stacks only on errors, fold repeated
