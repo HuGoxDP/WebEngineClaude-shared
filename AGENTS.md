@@ -50,10 +50,21 @@ assistant read what happened. Read-only: it never changes a running scenario. Fu
 - `webengine-mcp`: stdio MCP server, id `webengine`, registered by the workspace `.mcp.json`
   (`node WebEngineTS-Agent/bin/webengine-mcp.mjs`; `clone-all.*` writes the file). Tools: `scenario_build`,
   `scenario_open`, `scenario_run`, `scene_tree`, `inspect`, `logs`, `screenshot`, `memory`, `wait_frames`,
-  `api_lookup`, `session_close`.
+  `query`, `api_lookup`, `session_close`.
 - `wetools <tool> '<json>'`: the same tools as a CLI for agents without MCP. Each call is its own process, so
   use `wetools batch` (JSON lines on stdin) to keep one session across calls.
 - Reports are compact by default (error stacks only, tree 2 levels); `detail:"full"` / `--full` for all of it.
+  `format:"text"` on `scene_tree`/`query` is ~4x smaller; `file` on `scene_tree`/`query`/`logs`/`scenario_run`
+  writes a big output inside an allowed root.
+- `query` finds objects by name/components/active; the `nN` refs it returns work in `inspect` and `scene_tree`
+  (`inspect` of a ref adds world pose, parent, activeInHierarchy). `inspect {id:"@scenario"}` shows the
+  scenario's own fields, `_private` included.
+- Errors carry `source: {file, line, col}` (`scripts/<File>.ts:<line>`; folder sources are packed with source
+  maps); a failed build returns `diagnostics` (file, line, col, TS code). A hung scenario is detected in 15 s
+  (`session-lost`); timeouts say phase, `framesRun`, reason, hint. `wetools` exits 1 on a failed scenario;
+  `batch` stops at the first failure (`--keep-going`).
+- `api_lookup` lists inherited members once, signatures, and `knownIssue` from `docs/ai/known-issues.json`.
+- Limit: the tools cannot inject clicks or keys; check UI by reading state.
 - opencode (the swarm): registered globally as `webengine`; tools are called as `tools.webengine.<tool>(args)`.
 - `scenario-run <folder|zip|url> [--frames N] [--shots 0,119] [--json r.json]`: one-shot run, report with
   `status`, logs, errors, scene tree, memory, screenshots. Exit 0 clean, 1 scenario error or timeout, 2 tool failure.

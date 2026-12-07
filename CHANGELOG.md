@@ -15,6 +15,11 @@ Dates are commit dates. Anything that changes rendered output or a measured numb
 
 ## WebEngineTS — the engine
 
+### 2026-12-07 (AI tooling hardening)
+- **Bridge:** `query`, object refs, world pose, `scenario()` (the scenario's fields). New
+  `docs/ai/known-issues.json`; `docs/ai/scenario-guide.md` gained UI button/alignment/anchor/keyboard/colour
+  notes. No rendered output or measured number moves.
+
 ### 2026-12-07
 
 - **Runtime bridge hardened (part 1 review follow-ups, PRs #6, #7).** `__webengine_bridge__` can no longer be
@@ -585,6 +590,10 @@ See `WebEngineTS/CHANGELOG.md` for `[0.1.0]` and the running `[Unreleased]` sect
 
 ## ScenarioCreator — content and packaging
 
+### 2026-12-07
+- **`build-package --source-maps`** packs scenario scripts with source maps, so runtime errors map to
+  `scripts/<File>.ts:<line>`. Off by default; existing archives unchanged.
+
 ### 2026-12-05
 - **`build-package` can pack one scenario folder to a chosen path.** `--dir <folder> --out <zip>` builds a
   scenario that lives outside `Scenarios/` (and `--engine-types <path>` points at the engine typings),
@@ -781,6 +790,18 @@ See `WebEngineTS/CHANGELOG.md` for `[0.1.0]` and the running `[Unreleased]` sect
 ---
 
 ## WebEngineTS-Agent — AI tooling
+
+### 2026-12-07 (hardening)
+- **`query` tool and refs.** Find objects by name/components/active; `nN` refs work in `inspect` and
+  `scene_tree`; `inspect {id:"@scenario"}` shows the scenario's fields (`_private` too); a ref shows world
+  pose, parent, activeInHierarchy.
+- **Smaller output.** `format:"text"` (~4x smaller) on `scene_tree`/`query`; `file` writes big outputs inside
+  allowed roots (`scene_tree`, `query`, `logs`, `scenario_run`).
+- **Locations and failures.** Errors carry `source` (`scripts/<File>.ts:<line>`); build failures return
+  `diagnostics`; a hung scenario is `session-lost` in 15 s; timeouts carry phase/framesRun/reason/hint; idle
+  browser closes after 10 min; `wetools` exits 1 on failure, `batch` stops at the first (`--keep-going`).
+- **`api_lookup`** shows inherited members once, signatures and `knownIssue`; `wait_frames` takes `n` or
+  `frames`; numeric/boolean args accept strings. Limit: no click/key injection yet.
 
 ### 2026-12-07
 - **Compact report by default.** `scenario_run` / `scenario-run` keep stacks only on errors, fold repeated
