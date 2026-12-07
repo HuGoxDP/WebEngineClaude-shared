@@ -285,11 +285,8 @@ Schemas and `scenario-lint`; source maps in ZIPs; `ScenarioTest`; visual regress
 10 clean runs, with N6a); editor `__wetsEditor` API; bug hunter; perf gate; skills and AGENTS roles;
 `report_gap` as draft only.
 
-Review follow-ups from part 1, to settle first:
-- The `__webengine_bridge__` global name is configurable, so a scenario could shadow or replace it.
-- `Debug.capture._reset()` is reachable from scenario code.
-- `src` as an http(s) URL may reach localhost and internal hosts (documented, not blocked).
-- Blob-loaded scenario scripts carry no `//# sourceURL`, so stacks name the blob, not the file.
+Review follow-up from part 1 still open: `src` as an http(s) URL may reach localhost and internal hosts
+(documented, not blocked; localhost dev servers are a real use).
 
 ---
 

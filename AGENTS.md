@@ -53,6 +53,8 @@ assistant read what happened. Read-only: it never changes a running scenario. Fu
   `api_lookup`, `session_close`.
 - `wetools <tool> '<json>'`: the same tools as a CLI for agents without MCP. Each call is its own process, so
   use `wetools batch` (JSON lines on stdin) to keep one session across calls.
+- Reports are compact by default (error stacks only, tree 2 levels); `detail:"full"` / `--full` for all of it.
+- opencode (the swarm): registered globally as `webengine`; tools are called as `tools.webengine.<tool>(args)`.
 - `scenario-run <folder|zip|url> [--frames N] [--shots 0,119] [--json r.json]`: one-shot run, report with
   `status`, logs, errors, scene tree, memory, screenshots. Exit 0 clean, 1 scenario error or timeout, 2 tool failure.
 

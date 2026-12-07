@@ -15,6 +15,13 @@ Dates are commit dates. Anything that changes rendered output or a measured numb
 
 ## WebEngineTS — the engine
 
+### 2026-12-07
+
+- **Runtime bridge hardened (part 1 review follow-ups, PRs #6, #7).** `__webengine_bridge__` can no longer be
+  reassigned, deleted or redefined by scenario code; the log-capture reset is no longer on `Debug.capture`;
+  scenario scripts carry `//# sourceURL`, so stacks name the file instead of a blob. #7 fixed a test regex
+  that had silently stopped `ScenarioEngineModuleUrl`'s 55 tests from running. Full suite 3204 passed.
+
 ### 2026-12-05
 
 - **AI tooling, part 1: an assistant can now run a scenario and see what happened.**
@@ -774,6 +781,14 @@ See `WebEngineTS/CHANGELOG.md` for `[0.1.0]` and the running `[Unreleased]` sect
 ---
 
 ## WebEngineTS-Agent — AI tooling
+
+### 2026-12-07
+- **Compact report by default.** `scenario_run` / `scenario-run` keep stacks only on errors, fold repeated
+  logs, keep the last 200 and cut the tree to 2 levels × 8 children (Kepler, 30 frames: 80 KB → 9 KB);
+  `detail:"full"` / `--full` give the old report. `logs` takes `limit`.
+- **The swarm has the tools.** `webengine` is registered in the global opencode config, `.workers/RULES.md`
+  requires a runtime check (status ok, screenshot in evidence) for scenario and engine work, and
+  `we-task-lead` puts it in coder and verifier briefs. Monorepo synced.
 
 ### 2026-12-05
 - **New repo: tools that let an AI assistant run and inspect a scenario.** `scenario-run` builds, runs
