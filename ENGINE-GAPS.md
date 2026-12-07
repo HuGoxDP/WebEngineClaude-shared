@@ -17,7 +17,6 @@ were re-checked. The engine moves faster than any list describing it.
 | G5 | `Time.timeScale` survives `Application.dispose()` and the next scenario load — `Time._reset()` (`Time.ts:280`) has no caller, so a paused or slowed scenario leaks its scale into the next one in the same page | testv/virtual-lab | `0.1.0-local.1792706134341` | `testv/virtual-lab/docs/upstream/webenginets.md` §6 (the platform runs every scenario, restarts included, in a fresh player frame — player-isolation, virtual-lab 2bf3a12 — so the scale cannot leak there; the engine fix landed 2026-11-11 — `Application.dispose()` calls `Time._reset()` beside the other module resets (ROADMAP G5)) |
 | G7 | `TypeRegistry.register` logs a red "already registered" error on every script reload of a host, before the host can call `replace` | WebEngineTSEditor | WebEngineTS `db8aa0f` | `code-foundations/C4r16/research.md` (C4r19) |
 | G8 | `TypeRegistry` has no `unregister`, so the editor cannot drop the previous project's classes on a project switch | WebEngineTSEditor | WebEngineTS `db8aa0f` | `code-foundations/C4r11/research.md` |
-| G10 | `Input.getAxis` always returns 0: `Input._updateAxes` has no caller | WebEngineTSEditor | WebEngineTS `db8aa0f` | `code-foundations/INP1/research.md` (plan ready) |
 | G11 | `getComponent*` refuse an abstract base type at compile time (`new (...)=>T`), so `getComponentsInChildren(Renderer)` fails `tsc --strict` though the runtime lookup works | WebEngineTSEditor (MS-2 close review) | WebEngineTS ms/2 `9941e4b` | ROADMAP E-G11, C4r15b |
 
 **G2 has a diagnosis (2026-09-05), and it is not an engine leak.** Streamed scenarios eagerly
@@ -75,6 +74,7 @@ test are named here so a re-report can be answered without re-deriving anything.
 
 | Gap | Fixed by |
 |---|---|
+| G10 — `Input.getAxis` always returned 0: `Input._updateAxes` had no caller | `Application._runFrame` calls `Input._updateAxes(Time.unscaledDeltaTime)` after `Time._update`; `Application.dispose` zeroes the axes. `tests/HostStepping.test.ts` (DW-1.3); reaches consumers with next release |
 | G1 — four `Mesh.create*` primitives wound opposite to their stored normals: culled, hollow or invisible | Winding corrected in `createPlane`, `createCylinder`'s side wall, `createCapsule`, `createTorus`. `createCapsule` also stitched non-adjacent rings — its middle ordered bottom-up between hemispheres ordered top-down. `tests/PrimitiveWinding.test.ts` |
 | G3 — every texture from `Resources` tagged sRGB, so data maps were decoded as colour and the KTX2 path disagreed with the image path | `StandardMaterial` slots declare their content: albedo and emission colour, normal/metallic/occlusion/height linear, matching `GLTFLoader`. `tests/TextureColorSpace.test.ts` |
 | `createPlane` produced a wall — XY facing +Z, where Unity's `Plane` is XZ facing +Y | Vertices moved to XZ/+Y; the original winding was right for a floor all along. `tests/PrimitiveWinding.test.ts` |
