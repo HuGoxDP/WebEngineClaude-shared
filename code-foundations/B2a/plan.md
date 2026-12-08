@@ -1,4 +1,10 @@
 # Plan: B2a — engine E7 hardening: a cycle is refused, a component reorder is loop-safe
+
+> **MS-4 amendments (Claude pass 2026-12-08). Binding: where they differ from the text below, they win.**
+> 1. Base: WebEngineTS `origin/ms/4` (start `973d032`). Spec AC: **AC-1** (MS-4). Every "MS-3 (to be assigned)" below reads "MS-4".
+> 2. The cycle guard already landed in MS-3 (BH1-E2b): `Transform.setParent` walks the ancestors and logs `[Transform] A Transform cannot be its own parent…` (`Transform.ts:367-372`). Do **not** touch `Transform.ts` and do not add the `isChildOf` guard or its message. `tests/ReparentCycle.test.ts`, DW-1.1 and DW-1.2 are dropped (MS-4 U-4 pins the existing behaviour).
+> 3. Phase 1 is only the `setComponentIndex` copy-on-write (`GameObject.ts:863-873` on the base) + `tests/ComponentOrderDuringUpdate.test.ts` (DW-1.3, DW-1.4). File scope: `WebEngineTS: src/engine/core/GameObject.ts, tests/ComponentOrderDuringUpdate.test.ts`. Done when: `npx vitest run tests/ComponentOrderDuringUpdate.test.ts tests/SiblingOrder.test.ts && npm run typecheck`.
+> 4. Phase 2: one *Fixed* bullet (component reorder during `update`), not two.
 **Created:** 2026-11-30
 **Status:** ready
 **Complexity:** simple
