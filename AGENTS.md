@@ -81,6 +81,11 @@ assistant read what happened. Read-only by default; it can drive or change a sce
   per finding; `wetools` exits 1 when there are findings); `replay` answers `reproduced`. `core` gets
   `report_gap` (writes a draft gap entry, never edits ENGINE-GAPS). `visible {why}` is complete on
   render-state engines (renderer-disabled, layer-culled, transparent; no `unchecked`).
+- P5 additions (2026-12-08): resources `webengine://schema/scenario-meta` and `webengine://schema/scene` (JSON
+  Schemas) and the `scenario_lint` rule `scene-schema`; `query {where, select}`; `inspect {nonDefault}` (marks
+  `defaultsUnknown` on older engines); `mutate` keeps a journal and `mutate_undo` reverts it (mutate group);
+  `scene_diff {since?, mark?}` and `raycast` (core; screen point or world ray, collider and mesh hits by distance);
+  prompts `role-author`, `role-tester`, `role-bug-hunter`. Needs the engine release with bridge `raycast`/`defaults`.
 - MCP resources `webengine://docs/{scenario-guide,llms,unity-map,known-issues,tools}`, tool `get_guide`, and prompts
   `write-scenario`, `debug-invisible`, `frame-spike`, `leak-after-reload`, `write-test`, `play-test`. Without Edge the browser falls back to Playwright's bundled Chromium
   (`WETOOLS_BROWSER_CHANNEL=none` forces it).

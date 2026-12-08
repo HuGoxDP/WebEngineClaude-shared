@@ -15,6 +15,12 @@ Dates are commit dates. Anything that changes rendered output or a measured numb
 
 ## WebEngineTS — the engine
 
+### 2026-12-08 (AI tooling P5)
+- **Bridge `raycast`** (screen point or world ray; collider and mesh hits sorted by distance) and a
+  side-effect-free **`defaults(type)`**; features `raycast`, `defaults` (master `068bf0d`, PR #18). Reaches
+  consumers with the next release.
+- GitHub Actions are disabled on all WebEngine repos (owner); tests run locally.
+
 ### 2026-12-08 (AI tooling P4, release 0.3.0-local.1796738194702)
 - **Bridge `get` reports render state:** `layer`, `renderer {enabled, materials[{opacity, transparent}]}`,
   `camera {cullingMask}`; features gain `render-state`. **G12 closed** (master `ca35474`, PR #17).
@@ -808,6 +814,13 @@ See `WebEngineTS/CHANGELOG.md` for `[0.1.0]` and the running `[Unreleased]` sect
 ---
 
 ## WebEngineTS-Agent — AI tooling
+
+### 2026-12-08 (AI tooling P5)
+- **Schemas:** MCP resources `webengine://schema/scenario-meta` and `webengine://schema/scene`; `scenario_lint`
+  rule `scene-schema`.
+- **Smaller answers:** `query {where, select}`; `inspect {nonDefault}` with `defaultsUnknown` on older engines.
+- **Mutate journal:** `mutate_undo` (mutate group); `scene_diff {since?, mark?}` and `raycast` (core).
+- **Prompts** `role-author`, `role-tester`, `role-bug-hunter`. Agent main `59cfc89`, PR #9.
 
 ### 2026-12-08 (AI tooling P4)
 - **`explore` (test):** bug hunter. Seeded random keys, clicks and pointer; finds exceptions, NaN or runaway

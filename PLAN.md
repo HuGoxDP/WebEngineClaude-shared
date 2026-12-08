@@ -283,14 +283,15 @@ bridge stepping and writes, seeded `Random`, G10, input and UI click, `ScenarioT
 MCP resources, Chromium fallback). P3 is done (2026-12-08, engine `973d032`, Agent `fb39c3f`: input
 record/replay, `scenario_lint`, visual regression (golden compare), perf gate, `wetools doctor`, prompts, paging).
 P4 is done (2026-12-08, engine `ca35474`, Agent `763ed1c`: bug hunter `explore`, `report_gap` draft, G12).
+P5 is done (2026-12-08, engine `068bf0d`, Agent `59cfc89`: JSON Schemas, `query`/`inspect` projection, mutate
+journal and undo, `scene_diff`, `raycast`, role prompts; engine release to consumers pending).
 Still open from the "Part 2 plan" notes of
 `code-foundations/plans/2026-12-04-ai-tooling-foundation.md` (reasoned in
-`code-foundations/research/2026-12-04-ai-assistant-tooling.md`): JSON Schemas beyond the meta validator;
-editor `__wetsEditor` API; skills and AGENTS roles. Deferred on
-purpose (`code-foundations/research/2026-12-07-p3-scope.md` §3): query `where`, `inspect` non-default values,
-mutate journal/diff, ignore masks and multiview shots, raycast, runtime group toggle, own Playwright dependency.
+`code-foundations/research/2026-12-04-ai-assistant-tooling.md`): editor `__wetsEditor` API. Deferred on
+purpose (`code-foundations/research/2026-12-07-p3-scope.md` §3): ignore masks and multiview shots, runtime group
+toggle, own Playwright dependency.
 
-- **Agent repo has no CI** — Linux runs only in the monorepo.
+- GitHub Actions are disabled on all WebEngine repos (owner, 2026-12-08); run tests locally before pushing.
 
 Review follow-up from part 1 still open: `src` as an http(s) URL may reach localhost and internal hosts
 (documented, not blocked; localhost dev servers are a real use).
