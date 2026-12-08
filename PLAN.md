@@ -282,10 +282,11 @@ Part 2 control/test work is done (2026-12-07, `code-foundations/plans/2026-12-07
 bridge stepping and writes, seeded `Random`, G10, input and UI click, `ScenarioTest`, `profile`, tool groups,
 MCP resources, Chromium fallback). P3 is done (2026-12-08, engine `973d032`, Agent `fb39c3f`: input
 record/replay, `scenario_lint`, visual regression (golden compare), perf gate, `wetools doctor`, prompts, paging).
+P4 is done (2026-12-08, engine `ca35474`, Agent `763ed1c`: bug hunter `explore`, `report_gap` draft, G12).
 Still open from the "Part 2 plan" notes of
 `code-foundations/plans/2026-12-04-ai-tooling-foundation.md` (reasoned in
 `code-foundations/research/2026-12-04-ai-assistant-tooling.md`): JSON Schemas beyond the meta validator;
-editor `__wetsEditor` API; bug hunter; skills and AGENTS roles; `report_gap` as draft only. Deferred on
+editor `__wetsEditor` API; skills and AGENTS roles. Deferred on
 purpose (`code-foundations/research/2026-12-07-p3-scope.md` §3): query `where`, `inspect` non-default values,
 mutate journal/diff, ignore masks and multiview shots, raycast, runtime group toggle, own Playwright dependency.
 

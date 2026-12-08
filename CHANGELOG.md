@@ -15,6 +15,10 @@ Dates are commit dates. Anything that changes rendered output or a measured numb
 
 ## WebEngineTS — the engine
 
+### 2026-12-08 (AI tooling P4, release 0.3.0-local.1796738194702)
+- **Bridge `get` reports render state:** `layer`, `renderer {enabled, materials[{opacity, transparent}]}`,
+  `camera {cullingMask}`; features gain `render-state`. **G12 closed** (master `ca35474`, PR #17).
+
 ### 2026-12-08 (AI tooling P3, release 0.3.0-local.1796680842660)
 - **`ScenarioTest` `t.waitFor(predicate, {maxFrames?, label?})`** waits for a condition instead of a fixed
   number of frames (master `973d032`, PR #16).
@@ -804,6 +808,14 @@ See `WebEngineTS/CHANGELOG.md` for `[0.1.0]` and the running `[Unreleased]` sect
 ---
 
 ## WebEngineTS-Agent — AI tooling
+
+### 2026-12-08 (AI tooling P4)
+- **`explore` (test):** bug hunter. Seeded random keys, clicks and pointer; finds exceptions, NaN or runaway
+  transforms, live-lint errors and, optionally, frame spikes. Saves a replay per finding with `expect`; `replay`
+  answers `reproduced`; `wetools` exits 1 when there are findings.
+- **`report_gap` (core):** writes a draft gap entry; never edits ENGINE-GAPS.
+- **`visible {why}`** now checks renderer-disabled, layer-culled and transparent (G12); no `unchecked` on new
+  engines. Agent main `763ed1c`, PR #7.
 
 ### 2026-12-08 (AI tooling P3)
 - **Better errors and prompts.** A wrong argument, enum value or key name returns a did-you-mean `bad-input`;

@@ -76,6 +76,11 @@ assistant read what happened. Read-only by default; it can drive or change a sce
   `scenario_test {include, names}`; `profile` gets `perf_check` (`tests/perf.baseline.json`). A bad argument,
   enum value or key name returns a did-you-mean `bad-input`. `wetools doctor` checks the setup (engine bundle,
   browser, Playwright). Order of use: `docs/tools.md`, "P3 workflow".
+- P4 additions (2026-12-08): `test` gets `explore` (bug hunter: seeded random keys/clicks/pointer; finds
+  exceptions, NaN or runaway transforms, live-lint errors, optional frame spikes; saves a replay with `expect`
+  per finding; `wetools` exits 1 when there are findings); `replay` answers `reproduced`. `core` gets
+  `report_gap` (writes a draft gap entry, never edits ENGINE-GAPS). `visible {why}` is complete on
+  render-state engines (renderer-disabled, layer-culled, transparent; no `unchecked`).
 - MCP resources `webengine://docs/{scenario-guide,llms,unity-map,known-issues,tools}`, tool `get_guide`, and prompts
   `write-scenario`, `debug-invisible`, `frame-spike`, `leak-after-reload`, `write-test`, `play-test`. Without Edge the browser falls back to Playwright's bundled Chromium
   (`WETOOLS_BROWSER_CHANNEL=none` forces it).
