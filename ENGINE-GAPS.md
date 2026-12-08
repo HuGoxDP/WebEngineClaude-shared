@@ -18,6 +18,7 @@ were re-checked. The engine moves faster than any list describing it.
 | G7 | `TypeRegistry.register` logs a red "already registered" error on every script reload of a host, before the host can call `replace` | WebEngineTSEditor | WebEngineTS `db8aa0f` | `code-foundations/C4r16/research.md` (C4r19) |
 | G8 | `TypeRegistry` has no `unregister`, so the editor cannot drop the previous project's classes on a project switch | WebEngineTSEditor | WebEngineTS `db8aa0f` | `code-foundations/C4r11/research.md` |
 | G11 | `getComponent*` refuse an abstract base type at compile time (`new (...)=>T`), so `getComponentsInChildren(Renderer)` fails `tsc --strict` though the runtime lookup works | WebEngineTSEditor (MS-2 close review) | WebEngineTS ms/2 `9941e4b` | ROADMAP E-G11, C4r15b |
+| G12 | The bridge exposes no renderer-enabled flag, camera cullingMask or material alpha (`get` serializes component `fields` only), so `visible {why}` cannot check `renderer-disabled`, `layer-culled`, `transparent` and lists them as `unchecked` | WebEngineTS-Agent | WebEngineTS-Agent P3 (engine `waitFor` build) | `WebEngineTS-Agent/docs/tools.md` § `visible` (why) |
 
 **G2 has a diagnosis (2026-09-05), and it is not an engine leak.** Streamed scenarios eagerly
 decode every non-`Lazy` manifest asset — `Scenario._preloadCriticalAssets` then
