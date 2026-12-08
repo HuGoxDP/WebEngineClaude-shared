@@ -280,11 +280,14 @@ with earlier runs.** Record the build stamp (`BuildInfo.version` / `builtAt`) wi
 Part 1 is done (engine `Debug` + `RuntimeBridge`, `docs/ai/`, WebEngineTS-Agent, see the changelog).
 Part 2 control/test work is done (2026-12-07, `code-foundations/plans/2026-12-07-ai-tooling-p2-control.md`:
 bridge stepping and writes, seeded `Random`, G10, input and UI click, `ScenarioTest`, `profile`, tool groups,
-MCP resources, Chromium fallback). Still open from the "Part 2 plan" notes of
+MCP resources, Chromium fallback). P3 is done (2026-12-08, engine `973d032`, Agent `fb39c3f`: input
+record/replay, `scenario_lint`, visual regression (golden compare), perf gate, `wetools doctor`, prompts, paging).
+Still open from the "Part 2 plan" notes of
 `code-foundations/plans/2026-12-04-ai-tooling-foundation.md` (reasoned in
-`code-foundations/research/2026-12-04-ai-assistant-tooling.md`): input record/replay; JSON Schemas and
-`scenario-lint`; visual regression (report-only until 10 clean runs, with N6a); editor `__wetsEditor` API;
-bug hunter; perf gate; skills and AGENTS roles; `report_gap` as draft only.
+`code-foundations/research/2026-12-04-ai-assistant-tooling.md`): JSON Schemas beyond the meta validator;
+editor `__wetsEditor` API; bug hunter; skills and AGENTS roles; `report_gap` as draft only. Deferred on
+purpose (`code-foundations/research/2026-12-07-p3-scope.md` §3): query `where`, `inspect` non-default values,
+mutate journal/diff, ignore masks and multiview shots, raycast, runtime group toggle, own Playwright dependency.
 
 - **Agent repo has no CI** — Linux runs only in the monorepo.
 

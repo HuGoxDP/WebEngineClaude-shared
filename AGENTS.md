@@ -69,8 +69,15 @@ assistant read what happened. Read-only by default; it can drive or change a sce
   scenario's `tests/*.ts`, packed with `build-package --with-tests`), `profile` (`profile`), `mutate` (`mutate`:
   set/call/add/remove component; the engine accepts writes only with this cap). `screenshot` takes
   camera/object/size; `wait_frames` takes pause/timeScale.
-- MCP resources `webengine://docs/{scenario-guide,llms,unity-map,known-issues,tools}` and prompt
-  `write-scenario`. Without Edge the browser falls back to Playwright's bundled Chromium
+- P3 additions (2026-12-08): `core` gets `batch` (up to 25 calls in one), `visible {why}` (says why an object
+  is not seen), cursor paging on `query`/`visible`, and `file` output on profile/memory/visible/screenshot;
+  `control` gets `seed`, `record`, `replay`, `replay_to_test`, `capture_frames`; `test` gets `scenario_lint`
+  (static and live rules, baseline), `screenshot_compare` (goldens in `<scenario>/tests/__golden__/`) and
+  `scenario_test {include, names}`; `profile` gets `perf_check` (`tests/perf.baseline.json`). A bad argument,
+  enum value or key name returns a did-you-mean `bad-input`. `wetools doctor` checks the setup (engine bundle,
+  browser, Playwright). Order of use: `docs/tools.md`, "P3 workflow".
+- MCP resources `webengine://docs/{scenario-guide,llms,unity-map,known-issues,tools}`, tool `get_guide`, and prompts
+  `write-scenario`, `debug-invisible`, `frame-spike`, `leak-after-reload`, `write-test`, `play-test`. Without Edge the browser falls back to Playwright's bundled Chromium
   (`WETOOLS_BROWSER_CHANNEL=none` forces it).
 - opencode (the swarm): registered globally as `webengine`; tools are called as `tools.webengine.<tool>(args)`.
 - `scenario-run <folder|zip|url> [--frames N] [--shots 0,119] [--json r.json]`: one-shot run, report with

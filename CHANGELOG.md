@@ -15,6 +15,10 @@ Dates are commit dates. Anything that changes rendered output or a measured numb
 
 ## WebEngineTS — the engine
 
+### 2026-12-08 (AI tooling P3, release 0.3.0-local.1796680842660)
+- **`ScenarioTest` `t.waitFor(predicate, {maxFrames?, label?})`** waits for a condition instead of a fixed
+  number of frames (master `973d032`, PR #16).
+
 ### 2026-12-07 (AI tooling P2, release 0.3.0-local.1796675387966)
 - **Host-only bridge can drive a scenario:** `pause`/`resume`/`step(n, dt?)`/`timeScale`/`seed`, seedable `Random`,
   input injection, UI click by path/ref, `visible`, sized capture, compact `profile`, and writes (set/call/add/remove
@@ -800,6 +804,19 @@ See `WebEngineTS/CHANGELOG.md` for `[0.1.0]` and the running `[Unreleased]` sect
 ---
 
 ## WebEngineTS-Agent — AI tooling
+
+### 2026-12-08 (AI tooling P3)
+- **Better errors and prompts.** A wrong argument, enum value or key name returns a did-you-mean `bad-input`;
+  MCP annotations and use-when lines on tools; prompts `write-scenario`, `debug-invisible`, `frame-spike`,
+  `leak-after-reload`, `write-test`, `play-test`; tool `get_guide`.
+- **Less output.** Cursor paging on `query`/`visible`; `file` output on profile/memory/visible/screenshot;
+  MCP `batch` (core, up to 25 calls).
+- **Control:** `seed`, `record` / `replay` / `replay_to_test` (input record and replay), `capture_frames`.
+- **Test:** `scenario_lint` (static and live rule ids, baseline), `screenshot_compare` (goldens in
+  `<scenario>/tests/__golden__/`), `scenario_test {include, names}`. **Profile:** `perf_check`
+  (`tests/perf.baseline.json`). **Core:** `visible {why}`.
+- **`wetools doctor`** checks the setup. New engine gap G12 (no renderer-enabled flag, cullingMask or material
+  alpha in the bridge, so `visible {why}` lists them as `unchecked`). Agent main `fb39c3f`, PR #5.
 
 ### 2026-12-07 (hardening)
 - **`query` tool and refs.** Find objects by name/components/active; `nN` refs work in `inspect` and
