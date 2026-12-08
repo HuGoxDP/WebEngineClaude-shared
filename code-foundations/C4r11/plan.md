@@ -1,5 +1,20 @@
 # Plan: C4r11 fresh script registry per project; C4r6 Code tab cleared on switch; C4r10 throwing script constructor; six Code-tab / Library debts (MS-3)
 
+> **MS-4 amendments (Claude pass 2026-12-08, re-read of `ms/4` = editor `ecf4d13`). Binding: they win over the 2026-11-30 amendments and the text below.**
+> A. Base `origin/ms/4`. Spec AC: **AC-14, AC-16** (MS-4); U-1, U-2, U-5, U-6, U-7 stay green. Every "MS-3 (to be assigned)" reads "MS-4".
+> B. Already built by MS-3 (do not redo): `CodeEditorService.reset()` (line 129) is called in `closeProject` (517) and `_enter` (536); `_code.confirmDiscard()` asks for a dirty script buffer on create/open/close (418, 490, 516) — the 2026-11-30 amendment 12 is done; DEBT-4 (D-…-77) is fixed in `_changedOnDisk` (310-320); DEBT-5's null-path abort is in `addLibrary` (`commands.service.ts:236-243`).
+> C. **Phase 4 is dropped**: engine G9 already turns a throwing constructor into `MissingComponent` with its data (MS-4 U-7, green on the base). Amendments 3–6 of 2026-11-30 lapse with it. `_rebuildScene` stays as it is.
+> D. Phase 1 keeps only: **DEBT-2** — in `save()`, when `_project.modifiedAt(file.path)` is null (the file is gone or renamed outside), do not write: tell the author (dialog or status, new key in `en.ts`+`uk.ts`) and keep the buffer dirty; **DEBT-3** — a Ctrl+S that arrives while `_checking` is queued (one pending save, run when the check ends, with amendment 7's re-check) instead of `return false` (line 159). File scope unchanged.
+> E. Phase 2 keeps: (1) the 2026-11-30 amendment 10 — the browser branch of `createProject` (`commands.service.ts:424-429`) calls `this._code.reset()` and `this._resetScene()` before `_settle()` (DEBT D-2026-12-04…-bh1ded-code-reset); (2) await `this._runtime.resetForProject()` (Phase 3) in `closeProject`, `_enter` and that browser branch, before the next project's scripts load; (3) **new for AC-16**: `addLibrary` captures `this._project.projectId()` before its first await and, after every await (`fileState`, the replace dialog), returns without writing when the project is closed or the id differs. File scope: `app/src/app/services/commands.service.ts, app/e2e/checks/C4r6.mjs, app/e2e/checks/C4r11.mjs, app/e2e/checks/C4r11n.mjs`.
+> F. Phase 3 (registry reset, G8) is unchanged, with the 2026-11-30 amendment 2 (generation check). There is still no engine `unregister`: copy `TypeRegistry.all()`, `_clear()`, re-register the engine built-ins only.
+> G. Phase 5 unchanged (MS-2 AC-11/12 check; `C4r12a.mjs` exists and is not edited — the new file is `C4r12.mjs`).
+> I. **DEBT-2 replaces the body's recreate dialog** (review 2026-12-08, blocking): there is no "Recreate the missing file?" question and no `recreateTitle`/`recreateMessage` keys. New key `code.savedFileGone` (en + uk: "<path> was deleted or renamed outside the editor — not saved"). New DW-1.1: Ctrl+S on a script deleted (and, separately, renamed) outside → no write, the file stays absent, the message is shown, the buffer stays dirty and its text unchanged.
+> J. DEBT-3 queue: the queued save runs only if, when the check ends, the editor is not in Play (`PlayModeService.isPlaying()` false), the same file is still open and still dirty (amendment 7); otherwise it is dropped. U-5 (Save in Play writes nothing) must stay green.
+> K. Reset placement: not in `_settle` (it also serves `openRecent`, which starts closed). Only `closeProject`, `_enter` and the browser branch of `createProject`.
+> L. `addLibrary` (E3): the checks that matter are immediately before `_project.write(...)` and before the history record; after the write nothing more is checked.
+> M. In the body below, every "MS-3 (to be assigned)" is MS-4, "Base ms/2" is `origin/ms/4`, and **Phase 4 is DROPPED — do not build it** (amendment C).
+> H. Order on `commands.service.ts`: C4r11 lands before B2d. Risk: risk → `premerge-queue.md` before merge. Size now ≈ 250 non-test lines.
+
 > **Review amendments (fresh reviewer + Claude pass, 2026-11-30). Binding: where they differ from the text below, they win.**
 > 1. Predecessor of Phase 2: C4r9a Phase 2 (`commands.service.ts`).
 > 2. Phase 3, replaces the 'at its end skips' rule: `resetForProject(): Promise<void>` bumps `_resetGen`, then `await this._reloading?.catch(() => [])`, then clears. `_reloadPass` compares the generation after the read loop, before the first `_link`, and before and after every `import()`, and returns on a mismatch. Callers await it. (An in-flight pass of project A would otherwise register A's classes after the clear, and B's identical `Scenario.ts` would never be imported.)
@@ -121,7 +136,7 @@ Page reload per switch; waiting for engine `unregister`; second-scene swap for C
 - [ ] DW-3.3 (dirty, proven by Phase 2's `C4r11.mjs` DW-2.3): after reset the number of names in `TypeRegistry.all` equals the number before the first script loaded.
 **Done when (command):** `npx tsc --noEmit -p tsconfig.app.json`.
 
-### Phase 4: A throwing constructor keeps the world (C4r10)
+### Phase 4: DROPPED in MS-4 (amendment C) — A throwing constructor keeps the world (C4r10)
 **Skills:** code-foundations:cc-defensive-programming
 **Model:** sonnet
 **Gate:** Standard
