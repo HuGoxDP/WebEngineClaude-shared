@@ -6,13 +6,41 @@
 > 3. Known limit: a flag toggled after a failed load is lost.
 > 4. Before Phase 3 check that C4r9a landed and blocks Save in Play.
 
+> **MS-4 amendment (2026-12-08, Claude pass). Binding; wins over the body where they differ.** Anchors re-read on `origin/ms/4`
+> (`c2aaff0`, after C4r11 and B2a/B2b/B2c/EdRec landed).
+> A. **Base** `origin/ms/4`. **AC:** every phase → MS-4 **AC-6** (Phase 1: damaged/foreign file; Phase 2: undo, Play, reused name;
+>    Phase 3: written only on a user change or a save; Phase 4: all of AC-6). Phases 1–3 `Risk: risk` → pre-merge review; the "MS-3 (to be
+>    assigned)" AC lines are replaced by these. File format, key rule and inheritance = the spec's shared decision "View state".
+> B. **Ports (Phase 3):** `read` = `readText('.editor/hierarchy.json')`, a `DOMException` whose `name === 'NotFoundError'` → null (there is
+>    no typed not-found error), any other error rejects. `write` = `project.write('.editor/hierarchy.json', text, false)` — the third
+>    argument is `rescan` (no file-list rescan), not a flag of the plan's own.
+> C. **Call sites on ms/4** (names unchanged, order now):
+>    - `closeProject`: `await this._hier.flush();` directly after the `_confirmDiscard() && _code.confirmDiscard()` test, **before**
+>      C4r11's `_runtime.resetForProject()`; `_resetScene` keeps its last-statement `void this._hier.sceneOpened(null);`.
+>    - `_enter`: `await this._hier.flush();` directly before `status.set('closed')` (before C4r11's `resetForProject`/`_code.reset`/`_resetScene`).
+>    - `createProject` browser branch: the same, directly before its `status.set('closed')`.
+>    - `_loadDefaultScene` and `openProjectEntry`: `scenePath.set` is directly followed by `noteLoaded` — `sceneOpened` goes between them as written.
+>    - `openSceneFile` has **no** `noteLoaded`: only `void this._hier.sceneOpened(null);` directly after `scenePath.set(null)`.
+>    - `_writeScene`: `flags()` directly before the `JSON.stringify(this._scene.serialize(), …)` line; `savedAs` after `noteSaved`.
+> D. **`loadFromJSON` callers** = `_loadSceneText`, history undo/redo, Play Stop, and script-runtime `_rebuildScene` (C4r11's rebuild). All go
+>    through the SceneService hooks; none is edited. Assumption row 2 is settled (no separate recovery loader).
+> E. **Play:** Stop sets the editor signal false, `clear()`s, then `Application.enterEditMode()` in `finally`, then `loadFromJSON(snap)` —
+>    so `Application.isPlaying` is still true during Stop's `clear()` (assumption row 3). Phase 3 adds DW-3.4: a node/source test that
+>    `play-mode.service.ts` calls `enterEditMode` after `clear()`; if that order ever flips, stop and report.
+> F. **Binding note 4 is satisfied:** C4r9a closed; Save, Save As and `saveNow` return early in Play on ms/4.
+> G. **No overlap with B2b/B2c:** `tree-model.ts` takes an `isCollapsed` callback in `flatten`; B2d does not edit `tree-model.ts` or
+>    `tree-drop.ts` (B2f wires `HierarchyStateService.isCollapsed` into it). Keys live only in `view-state.ts`.
+> H. **Fallback settled:** node imports `.ts` directly (`app/e2e/lib/hierarchy-tree-model.test.mjs`), so Phases 1–2 run under `node --test`.
+> I. **Phase 4:** `npm run e2e:checks` exists, `ONLY` is a substring filter; harness has `seed`, `readDisk`, `failNextWrite`, `seedScriptProject`
+>    (use it for DW-4.7's script). Commands unchanged.
+> J. **Serial file:** `commands.service.ts` — C4r11 (landed) → **B2d** → B2e. Nothing else of MS-4 edits `scene.service.ts`.
+
 **Created:** 2026-11-30
 **Status:** ready
 **Complexity:** medium
 **Review cadence:** 1
 **Check-ins:** quiet
-**Size:** M, 4 phases, each under 300 changed lines. **Base:** `origin/ms/2` (`14e00ec`) with C4r9a, C4r11 Phases 2 and 4, and C4r17 Phase 4
-landed. Read first: `code-foundations/B2/research.md` facts 8, 13, 14 and D3–D6; constraints in `code-foundations/B2/plan.md`. Where D5
+**Size:** M, 4 phases, each under 300 changed lines. **Base:** `origin/ms/4` (amendment A; the ms/2 base is history). Read first: `code-foundations/B2/research.md` facts 8, 13, 14 and D3–D6; constraints in `code-foundations/B2/plan.md`. Where D5
 ("written only when the user changes the state") or the overview's order differs from this plan, this plan wins.
 ---
 ## Context
